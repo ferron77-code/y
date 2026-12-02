@@ -58,6 +58,22 @@ def estimate(settings: Settings, qs: QuerySet, known: int = 0, refresh: bool = F
     return parts | {"total_max": sum(parts.values()), "suppliers": suppliers, "pages": pages}
 
 
+def _check_budget(client, stages: Stages, pages: int) -> None:
+    """Stop before extraction if the account cannot pay for it (2 credits per page to
+    extract, 1 per page text). Earlier stages are saved, so --resume continues later."""
+    if (stages.dir / "extract.json").exists() or not hasattr(client, "account"):
+        return
+    try:
+        remaining = client.account().credits.remaining
+    except Exception:  # noqa: BLE001 — no balance available: carry on
+        return
+    if remaining is not None and remaining < pages * 3:
+        raise SystemExit(
+            f"Stopped before reading pages: {pages} pages need up to {pages * 3} credits, "
+            f"{remaining} left. Add credits, then run again with --resume {stages.dir.name}"
+        )
+
+
 def run_query_set(client, settings: Settings, qs: QuerySet, db, *, refresh: bool = False,
                   run_id: str | None = None, poll: float = 5) -> dict:
     """One full pass over one query set. On refresh, every supplier already stored for
@@ -110,6 +126,7 @@ def run_query_set(client, settings: Settings, qs: QuerySet, db, *, refresh: bool
     plan = {d: [tuple(p) for p in picks] for d, picks in planned["plan"].items()}
     urls = [url for picks in plan.values() for url, _ in picks]
     print(f"  pages to read: {len(urls)}")
+    _check_budget(client, stages, len(urls))
 
     # 5. extract every page with the one schema
     def _extract():

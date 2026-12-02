@@ -18,13 +18,21 @@ switched off).
 | Search | 8 queries per category, US-first, marketplaces and big-box retailers excluded | 1 credit per 10 results |
 | Dedupe | One candidate per supplier domain; listicles, articles, government pages flagged | free |
 | Select | A rule, not hand-picking: 12 suppliers, most-found first, never a flagged domain | free |
-| Map | Find each site's contact page and its **dealer-program page** | 1 credit per site |
-| Extract | One schema per page: name, offering, address, city, region, country, dealer-program text (quoted), business type, product categories | 2 credits per page |
+| Map | Find each site's contact page, its **dealer-program page** and its **affiliate-program page** | 1 credit per site |
+| Extract | One schema per page: name, offering, address, city, region, country, dealer-program and affiliate-program text (quoted), business type, product categories | 2 credits per page |
 | Verify | Every value checked against its page text: `found` / `partial` / `not_found` | 1 credit per page |
 | Store | SQLite with full-text search, each category's retail price band, first/last seen | free |
 
-Worst case for a first run of one category: **136 credits** (12 suppliers × 3
-pages). Spidra's free plan starts with 300. Run `estimate <set>` before you spend.
+Worst case for a first run of one category: **172 credits** (12 suppliers × 4
+pages); most sites lack one of those pages, so real runs cost less (saunas read
+28 pages, not 48). Spidra's free plan starts with 300. Run `estimate <set>`
+before you spend; a run also stops before reading pages if the account can't
+cover them, and `--resume` continues once credits are added.
+
+Each supplier gets a **partner model**: `dealer`, `affiliate`, `both`, or
+`unknown` (the pages read didn't say — not proof there is no program). Dealer
+terms are the model in the brief; affiliate-only brands are kept and labelled
+so you can approach them differently.
 
 **Not collected, on purpose:** prices, MAP, margins, certifications and minimum
 orders (they change fast and belong to a human check — Phase 3), and any
@@ -46,7 +54,7 @@ python3 -m venv .venv
 source .venv/bin/activate            # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 cp .env.example .env                 # then put your Spidra key in .env
-python -m pytest -q                  # 22 offline tests, no key, no credits
+python -m pytest -q                  # 23 offline tests, no key, no credits
 ```
 
 The key goes in `.env`, which git ignores. Never put it in code or a commit.

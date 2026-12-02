@@ -13,9 +13,11 @@ from .extract import FIELDS
 ROLE_ORDER = {
     "company_name": ("home", "about", "contact", "dealer"),
     "offering": ("home", "about", "dealer", "contact"),
-    "dealer_program_text": ("dealer", "home", "about", "contact"),
+    "dealer_program_text": ("dealer", "home", "about", "contact", "affiliate"),
+    "affiliate_program_text": ("affiliate", "home", "dealer", "about", "contact"),
 }
-DEFAULT_ORDER = ("contact", "about", "home", "dealer")  # an address is most likely on contact
+# an address is most likely on the contact page
+DEFAULT_ORDER = ("contact", "about", "home", "dealer", "affiliate")
 
 
 def squash(value) -> str:
@@ -57,6 +59,15 @@ def business_type_of(pages: list[dict]) -> str:
     return next((t for t in ("manufacturer", "distributor", "retailer") if t in seen), "unknown")
 
 
+def partner_model(fields: dict) -> str:
+    """dealer / affiliate / both / unknown, from what the pages read actually say.
+    'unknown' means the pages read did not say, not that there is no program."""
+    dealer = bool(fields.get("dealer_program_text"))
+    affiliate = bool(fields.get("affiliate_program_text"))
+    return {(True, True): "both", (True, False): "dealer", (False, True): "affiliate"}.get(
+        (dealer, affiliate), "unknown")
+
+
 def merge_supplier(domain: str, pages: list[dict]) -> dict:
     """pages: dicts with url, role, job_id and content. -> one record with a source per field."""
     good = usable(pages)
@@ -75,6 +86,8 @@ def merge_supplier(domain: str, pages: list[dict]) -> dict:
             record["conflicts"].append(
                 {"field": name, "values": [(v, p["url"]) for v, p in seen]}
             )
+    record["partner_model"] = partner_model(
+        {n: (f["value"] if f else None) for n, f in record["fields"].items()})
     return record
 
 
@@ -112,6 +125,8 @@ def to_row(record: dict) -> dict:
         "categories": "; ".join(record["categories"]),
         "business_type": record["business_type"],
         "dealer_program_text": f["dealer_program_text"],
+        "affiliate_program_text": f.get("affiliate_program_text"),
+        "partner_model": record.get("partner_model", "unknown"),
         "address_text": f["address_text"],
         "city": f["city"],
         "region": f["region"],

@@ -24,6 +24,11 @@ FIELDS = {
         "What this page says about becoming a dealer, authorized retailer, reseller or "
         "wholesale partner, quoted in the page's own words. null if it says nothing about it"
     ),
+    "affiliate_program_text": (
+        "What this page says about an affiliate, referral or ambassador program (a commission "
+        "for sending customers to the company), quoted in the page's own words, including any "
+        "commission rate the page states. null if it says nothing about it"
+    ),
 }
 
 # Classifications and lists: not text quotes, so not grounded word-for-word.

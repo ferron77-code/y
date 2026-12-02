@@ -21,7 +21,8 @@ from pathlib import Path
 SCHEMA_SQL = """
 CREATE TABLE IF NOT EXISTS suppliers (
     domain TEXT PRIMARY KEY, name TEXT, offering TEXT, categories TEXT,
-    business_type TEXT, dealer_program_text TEXT,
+    business_type TEXT, dealer_program_text TEXT, affiliate_program_text TEXT,
+    partner_model TEXT,
     address_text TEXT, city TEXT, region TEXT, country_text TEXT, country_code TEXT,
     conflicts TEXT, status TEXT DEFAULT 'active',
     first_seen TEXT, last_seen TEXT);
@@ -52,10 +53,12 @@ CREATE VIRTUAL TABLE IF NOT EXISTS supplier_search USING fts5(
 
 COLUMNS = (
     "domain", "name", "offering", "categories", "business_type", "dealer_program_text",
+    "affiliate_program_text", "partner_model",
     "address_text", "city", "region", "country_text", "country_code",
 )
 TRACKED = (
-    "name", "offering", "business_type", "dealer_program_text",
+    "name", "offering", "business_type", "dealer_program_text", "affiliate_program_text",
+    "partner_model",
     "address_text", "city", "region", "country_code",
 )
 PAGE_COLUMNS = ("url", "role", "job_id", "status", "problem")
@@ -69,7 +72,21 @@ def open_db(path: str | Path = ":memory:") -> sqlite3.Connection:
     db = sqlite3.connect(str(path))
     db.row_factory = sqlite3.Row
     db.executescript(SCHEMA_SQL)
+    _add_missing_columns(db)
     return db
+
+
+# Columns added after a dataset may already exist: added in place, nothing lost.
+LATER_COLUMNS = {"suppliers": {"affiliate_program_text": "TEXT", "partner_model": "TEXT"}}
+
+
+def _add_missing_columns(db) -> None:
+    for table, columns in LATER_COLUMNS.items():
+        have = {r[1] for r in db.execute(f"PRAGMA table_info({table})")}
+        for name, kind in columns.items():
+            if name not in have:
+                db.execute(f"ALTER TABLE {table} ADD COLUMN {name} {kind}")
+    db.commit()
 
 
 def pick(source: dict, keys) -> dict:
@@ -181,7 +198,7 @@ def search(db, text: str = "", country: str | None = None, min_price: float | No
             params.append(query_set)
         where.append(f"EXISTS (SELECT 1 FROM supplier_sets m WHERE {' AND '.join(cond)})")
     sql = (
-        "SELECT s.domain, s.name, s.business_type, s.city, s.region, s.country_code, "
+        "SELECT s.domain, s.name, s.business_type, s.partner_model, s.city, s.region, s.country_code, "
         "s.offering, s.status, s.last_seen, "
         "(SELECT group_concat(m2.query_set || ' $' || CAST(m2.price_band_low AS INT) || '-' "
         "|| CAST(m2.price_band_high AS INT), '; ') FROM supplier_sets m2 "

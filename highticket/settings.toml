@@ -19,9 +19,10 @@ max_per_country = 4
 # On refresh every known supplier is re-checked, plus up to this many newly
 # found ones — so the dataset grows a little every run.
 new_per_refresh = 4
-# Pages read per supplier: home, contact-or-about, dealer program.
-max_pages_per_supplier = 3
-map_search = "contact about dealer wholesale become a dealer retailer impressum"
+# Pages read per supplier: home, contact-or-about, dealer program, affiliate program.
+# A page is only read when the site has one, so most suppliers cost less than 4.
+max_pages_per_supplier = 4
+map_search = "contact about dealer wholesale become a dealer retailer affiliate impressum"
 respect_robots = true
 batch_timeout_seconds = 900
 

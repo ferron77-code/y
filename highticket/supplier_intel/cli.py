@@ -117,7 +117,8 @@ def main(argv: list[str] | None = None) -> int:
         floor = None if args.any_price else (
             args.min_price if args.min_price is not None else settings.thresholds.get("price_floor_usd"))
         rows = store.search(db, " ".join(args.words), args.country, floor, args.query_set, args.limit)
-        _print_rows(rows, ["domain", "name", "business_type", "city", "region", "country_code", "sets"])
+        _print_rows(rows, ["domain", "name", "business_type", "partner_model", "city", "region",
+                           "country_code", "sets"])
 
     elif args.cmd == "show":
         detail = store.supplier_detail(db, args.domain)

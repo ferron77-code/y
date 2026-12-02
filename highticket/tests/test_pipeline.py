@@ -76,6 +76,7 @@ def test_pick_pages_prefers_dealer_program():
         "https://acme.test/pages/become-a-dealer",
         "https://acme.test/contact-us",
         "https://acme.test/es/contact-us",
+        "https://acme.test/pages/partner-affiliate-program",
         "https://other.test/contact",
     ]
     assert drop_translations(links) == [u for u in links if "/es/" not in u]
@@ -84,7 +85,12 @@ def test_pick_pages_prefers_dealer_program():
         ("https://acme.test/", "home"),
         ("https://acme.test/contact-us", "contact"),
         ("https://acme.test/pages/become-a-dealer", "dealer"),
+        ("https://acme.test/pages/partner-affiliate-program", "affiliate"),
     ]
+    # an affiliate page is never mistaken for the dealer page
+    only = ["https://b.test/partner-affiliate-program"]
+    assert pick_pages("https://b.test/", only) == [
+        ("https://b.test/", "home"), ("https://b.test/partner-affiliate-program", "affiliate")]
     assert pick_pages("https://acme.test/", []) == [("https://acme.test/", "home")]
 
 
@@ -136,7 +142,7 @@ def test_settings_and_query_sets_load():
     assert all(len(qs.queries) == 8 for qs in sets.values())
     assert not sets["golf_simulators"].enabled  # templates stay off until confirmed
     est = estimate(settings, sets["saunas"])
-    assert est["total_max"] == 16 + 12 + 72 + 36
+    assert est["total_max"] == 16 + 12 + 96 + 48  # 12 suppliers x 4 pages
 
 
 # ---- full run against a fake Spidra --------------------------------------------
@@ -152,6 +158,8 @@ SITES = {
                       "city": "Bend", "region": "Oregon", "country": "USA"}),
         "/become-a-dealer": ("Become a dealer: apply to sell North Sauna Co saunas in your region.",
                              {"dealer_program_text": "apply to sell North Sauna Co saunas in your region"}),
+        "/affiliate-program": ("Join our affiliate program and earn 10% on every sauna sold.",
+                               {"affiliate_program_text": "earn 10% on every sauna sold"}),
     },
     "fjordheat.test": {
         "/": ("Fjord Heat | Barrel saunas", {"company_name": "Fjord Heat", "offering": "Outdoor barrel saunas",
@@ -256,6 +264,9 @@ def test_full_run_then_search(env):
     north = store.supplier_detail(db, "northsauna.test")
     assert north["supplier"]["country_code"] == "US"
     assert north["supplier"]["dealer_program_text"].startswith("apply to sell")
+    assert north["supplier"]["affiliate_program_text"] == "earn 10% on every sauna sold"
+    assert north["supplier"]["partner_model"] == "both"
+    assert saved["fjordheat.test"]["partner_model"] == "unknown"
     facts = {f["field"]: f for f in north["facts"]}
     assert facts["city"]["source_url"] == "https://northsauna.test/contact"
     assert all(f["grounding"] == "found" for f in facts.values())

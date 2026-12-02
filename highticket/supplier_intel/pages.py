@@ -1,8 +1,9 @@
 """Map each supplier's site and pick the pages worth reading (Spidra guide step 5a).
 
-Three pages per supplier by default: the home page, a contact (or about) page —
-the address is usually there — and a dealer-program page, which is what the
-outreach step (Phase 3) needs most."""
+Up to four pages per supplier: the home page, a contact (or about) page — the
+address is usually there — a dealer-program page, which is what the outreach
+step (Phase 3) needs most, and an affiliate-program page, since some brands
+offer affiliates a commission instead of (or as well as) dealer terms."""
 
 from __future__ import annotations
 
@@ -29,6 +30,7 @@ DEALER_PATTERNS = (
     ),
     re.compile(r"dealers?|retailers?|distributors?|partners?", re.I),
 )
+AFFILIATE = re.compile(r"affiliat|ambassador|referral|refer-a-friend|influencer", re.I)
 
 
 def drop_translations(urls: list[str]) -> list[str]:
@@ -46,9 +48,10 @@ def _first(urls: list[str], pattern: re.Pattern, skip: set[str]) -> str | None:
     return next((u for u in urls if u not in skip and pattern.search(urlsplit(u).path)), None)
 
 
-def pick_pages(home_url: str, links: list[str], max_pages: int = 3) -> list[tuple[str, str]]:
-    """-> [(url, role)]: home, then the best contact (else about) page, then the best
-    dealer-program page. Map returns best matches first, so order is kept."""
+def pick_pages(home_url: str, links: list[str], max_pages: int = 4) -> list[tuple[str, str]]:
+    """-> [(url, role)]: home, then the best contact (else about) page, the best
+    dealer-program page, then an affiliate-program page. Map returns best matches
+    first, so order is kept."""
     domain = registrable_domain(home_url)
     parts = urlsplit(home_url if "//" in home_url else f"https://{home_url}")
     origin = f"{parts.scheme or 'https'}://{parts.netloc}/"
@@ -62,11 +65,15 @@ def pick_pages(home_url: str, links: list[str], max_pages: int = 3) -> list[tupl
         role = "contact" if CONTACT.search(urlsplit(contact).path) else "about"
         picks.append((contact, role))
         used.add(contact)
+    affiliate = _first(urls, AFFILIATE, used)
+    not_affiliate = [u for u in urls if u != affiliate and not AFFILIATE.search(urlsplit(u).path)]
     for pattern in DEALER_PATTERNS:
-        dealer = _first(urls, pattern, used)
+        dealer = _first(not_affiliate, pattern, used)
         if dealer:
             picks.append((dealer, "dealer"))
             break
+    if affiliate:
+        picks.append((affiliate, "affiliate"))
     return picks[:max_pages]
 
 

@@ -61,8 +61,9 @@ def estimate(settings: Settings, qs: QuerySet, known: int = 0, refresh: bool = F
 def _check_budget(client, stages: Stages, pages: int) -> None:
     """Stop before extraction if the account cannot pay for it (2 credits per page to
     extract, 1 per page text). Earlier stages are saved, so --resume continues later."""
-    if (stages.dir / "extract.json").exists() or not hasattr(client, "account"):
-        return
+    already_queued = (stages.dir / "extract.json").exists() or any(stages.dir.glob("extract.batch-*.json"))
+    if already_queued or not hasattr(client, "account"):
+        return  # those pages are already at Spidra and paid for
     try:
         remaining = client.account().credits.remaining
     except Exception:  # noqa: BLE001 — no balance available: carry on

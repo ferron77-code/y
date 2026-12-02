@@ -340,3 +340,14 @@ def test_batch_resume_retry_and_partial(tmp_path):
         run_batch(client, urls, timeout=0, poll=0, state=state)
     resp, _ = run_batch(client, urls, timeout=0, poll=0, state=state, partial_ok=True)
     assert resp.total_urls == 2
+
+
+def test_budget_check(tmp_path):
+    from supplier_intel.pipeline import Stages, _check_budget
+
+    poor = NS(account=lambda: NS(credits=NS(remaining=10)))
+    stages = Stages(tmp_path / "run")
+    with pytest.raises(SystemExit):
+        _check_budget(poor, stages, pages=30)
+    (stages.dir / "extract.batch-0.json").write_text("{}")  # already queued and paid
+    _check_budget(poor, stages, pages=30)

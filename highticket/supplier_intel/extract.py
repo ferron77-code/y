@@ -7,8 +7,10 @@ Phase 3), and any person's name, email or phone number."""
 
 from __future__ import annotations
 
+import json
 import time
 from dataclasses import dataclass
+from pathlib import Path
 
 # Text fields: each one is checked against its source page later.
 FIELDS = {
@@ -64,16 +66,57 @@ BUSINESS_TYPES = {"manufacturer", "distributor", "retailer", "unknown"}
 BATCH_MAX = 50
 
 
-def run_batch(client, urls: list[str], timeout: float = 900, poll: float = 5, **options):
-    """-> (response, schema warnings). Starts the batch, then polls until every item is done."""
-    queued = client.start_batch_scrape(urls, **options)
-    deadline = time.monotonic() + timeout
-    while time.monotonic() < deadline:
-        response = client.get_batch_scrape(queued.batch_id)
-        if response.completed_count + response.failed_count >= response.total_urls:
-            return response, getattr(queued, "schema_warnings", None)
+def _done(response) -> bool:
+    return response.completed_count + response.failed_count >= response.total_urls
+
+
+def _wait(client, batch_id: str, deadline: float, poll: float):
+    response = client.get_batch_scrape(batch_id)
+    while not _done(response) and time.monotonic() < deadline:
         time.sleep(poll)
-    raise TimeoutError(f"batch {queued.batch_id} did not finish in {timeout} s")
+        response = client.get_batch_scrape(batch_id)
+    return response
+
+
+def run_batch(client, urls: list[str], timeout: float = 900, poll: float = 5, *,
+              state: Path | None = None, partial_ok: bool = False, retry_failed: bool = True,
+              **options):
+    """-> (response, schema warnings). Starts the batch, then polls until every item is done.
+
+    state: a file that remembers the batch id, so a resumed run keeps polling the
+    batch Spidra already has instead of submitting (and paying for) it again.
+    retry_failed: items that failed are re-run once (failed items are not charged).
+    partial_ok: at the timeout, return what has finished instead of raising; items
+    still running come back with status 'running' and are treated as missing."""
+    if state and state.exists():
+        saved = json.loads(state.read_text(encoding="utf-8"))
+        batch_id, warnings = saved["batch_id"], saved.get("schema_warnings")
+        print(f"  picking up batch {batch_id} already at Spidra")
+    else:
+        queued = client.start_batch_scrape(urls, **options)
+        batch_id, warnings = queued.batch_id, getattr(queued, "schema_warnings", None)
+        if state:
+            state.write_text(json.dumps({"batch_id": batch_id, "schema_warnings": warnings}))
+    deadline = time.monotonic() + timeout
+    response = _wait(client, batch_id, deadline, poll)
+    if _done(response) and response.failed_count and retry_failed:
+        retry = getattr(client, "retry_batch_scrape", None)
+        if retry:
+            try:
+                if retry(batch_id):
+                    print(f"  retrying {response.failed_count} failed pages once")
+                    time.sleep(poll)
+                    response = _wait(client, batch_id, deadline, poll)
+            except Exception as exc:  # noqa: BLE001 — a refused retry keeps the first result
+                print(f"  retry not possible: {exc}")
+    if _done(response) or partial_ok:
+        if not _done(response):
+            waiting = [i.url for i in response.items if i.status not in ("completed", "failed")]
+            print(f"  gave up waiting on {len(waiting)} pages: {waiting}")
+        return response, warnings
+    raise TimeoutError(
+        f"batch {batch_id} did not finish in {timeout} s; re-run with --resume to keep waiting"
+    )
 
 
 @dataclass
@@ -94,12 +137,15 @@ def page_results(response) -> list[PageResult]:
     ]
 
 
-def extract_pages(client, urls: list[str], timeout: float = 900, poll: float = 5):
+def extract_pages(client, urls: list[str], timeout: float = 900, poll: float = 5,
+                  state_dir: Path | None = None):
     """Up to 50 URLs per batch. -> (page results, schema warnings)."""
     results, warnings = [], []
-    for start in range(0, len(urls), BATCH_MAX):
+    for n, start in enumerate(range(0, len(urls), BATCH_MAX)):
+        state = state_dir / f"extract.batch-{n}.json" if state_dir else None
         response, found = run_batch(
-            client, urls[start : start + BATCH_MAX], timeout, poll, prompt=PROMPT, schema=SCHEMA
+            client, urls[start : start + BATCH_MAX], timeout, poll, state=state,
+            prompt=PROMPT, schema=SCHEMA,
         )
         results += page_results(response)
         warnings += found or []

@@ -113,7 +113,7 @@ def run_query_set(client, settings: Settings, qs: QuerySet, db, *, refresh: bool
 
     # 5. extract every page with the one schema
     def _extract():
-        results, warnings = extract_pages(client, urls, settings.batch_timeout, poll)
+        results, warnings = extract_pages(client, urls, settings.batch_timeout, poll, stages.dir)
         return {"results": [asdict(r) for r in results], "schema_warnings": warnings}
 
     extracted = stages.get("extract", _extract)
@@ -121,7 +121,8 @@ def run_query_set(client, settings: Settings, qs: QuerySet, db, *, refresh: bool
     pages = build_pages(plan, results)
 
     # 6. the same pages as text, to check every value against its page
-    texts = stages.get("texts", lambda: page_texts(client, urls, settings.batch_timeout, poll))
+    texts = stages.get("texts", lambda: page_texts(
+        client, urls, settings.batch_timeout, poll, stages.dir))
 
     # 7. merge, verify, store
     now = utc_now()

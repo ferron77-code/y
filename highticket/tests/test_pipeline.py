@@ -208,6 +208,10 @@ class FakeSpidra:
     def get_batch_scrape(self, batch_id):
         return self.batches[batch_id]
 
+    def retry_batch_scrape(self, batch_id):
+        self.calls["retry"] = self.calls.get("retry", 0) + 1
+        return 0  # nothing changes: the dead site stays dead
+
 
 @pytest.fixture
 def env(tmp_path):
@@ -304,3 +308,24 @@ def test_refresh_rechecks_known_and_reports_changes(env):
     north = store.supplier_detail(db, "northsauna.test")["supplier"]
     assert north["first_seen"] == first_seen  # survives a refresh
     assert store.supplier_detail(db, "fjordheat.test")["supplier"]["status"] == "unreachable"
+
+
+def test_batch_resume_retry_and_partial(tmp_path):
+    from supplier_intel.extract import run_batch
+
+    client = FakeSpidra(SITES, {})
+    state = tmp_path / "b.json"
+    urls = ["https://northsauna.test/", "https://deadsite.test/"]
+    resp, _ = run_batch(client, urls, timeout=5, poll=0, state=state)
+    assert resp.failed_count == 1 and client.calls["retry"] == 1  # failed page retried once
+    assert client.calls["batch"] == 1
+    run_batch(client, urls, timeout=5, poll=0, state=state)  # resumed: same batch, no new one
+    assert client.calls["batch"] == 1
+
+    # a batch that never finishes: raise for extraction, partial for page text
+    client.batches["b1"].completed_count = 0
+    client.batches["b1"].failed_count = 0
+    with pytest.raises(TimeoutError):
+        run_batch(client, urls, timeout=0, poll=0, state=state)
+    resp, _ = run_batch(client, urls, timeout=0, poll=0, state=state, partial_ok=True)
+    assert resp.total_urls == 2

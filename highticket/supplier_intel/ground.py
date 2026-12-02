@@ -15,12 +15,17 @@ from pathlib import Path
 from .extract import run_batch
 
 
-def page_texts(client, urls: list[str], timeout: float = 900, poll: float = 5) -> dict[str, str]:
-    """The same pages as markdown (1 credit each), to check every value against its page."""
+def page_texts(client, urls: list[str], timeout: float = 900, poll: float = 5,
+               state_dir: Path | None = None) -> dict[str, str]:
+    """The same pages as markdown (1 credit each), to check every value against its page.
+
+    A page whose text never arrives is not fatal: its values get 'no_text' and go
+    on the worksheet for a person to check."""
     texts: dict[str, str] = {}
-    for start in range(0, len(urls), 50):
+    for n, start in enumerate(range(0, len(urls), 50)):
+        state = state_dir / f"texts.batch-{n}.json" if state_dir else None
         response, _ = run_batch(
-            client, urls[start : start + 50], timeout, poll,
+            client, urls[start : start + 50], timeout, poll, state=state, partial_ok=True,
             output="markdown", extract_content_only=True,
         )
         texts |= {i.url: i.result for i in response.items if isinstance(i.result, str)}

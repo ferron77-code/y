@@ -26,14 +26,17 @@ respect_robots = true
 batch_timeout_seconds = 900
 
 # Marketplaces, big-box retailers, directories and social sites are not a
-# supplier's own site. Spidra enforces this list.
+# supplier's own site. Spidra accepts at most 20 per search, so the first 20
+# (the ones most likely to crowd out suppliers) go to Spidra and any after
+# that are dropped from the results here. Order matters.
 exclude_domains = [
-  "alibaba.com", "aliexpress.com", "made-in-china.com", "amazon.com", "amazon.ca",
-  "ebay.com", "walmart.com", "target.com", "costco.com", "homedepot.com", "lowes.com",
-  "wayfair.com", "overstock.com", "bestbuy.com", "samsclub.com",
-  "linkedin.com", "facebook.com", "instagram.com", "pinterest.com", "youtube.com",
-  "tiktok.com", "reddit.com", "wikipedia.org", "quora.com",
-  "thomasnet.com", "yelp.com", "houzz.com", "bbb.org", "trustpilot.com",
+  "amazon.com", "walmart.com", "homedepot.com", "lowes.com", "wayfair.com",
+  "costco.com", "ebay.com", "target.com", "overstock.com", "bestbuy.com",
+  "samsclub.com", "youtube.com", "reddit.com", "facebook.com", "instagram.com",
+  "pinterest.com", "wikipedia.org", "yelp.com", "houzz.com", "alibaba.com",
+  # beyond 20: filtered locally after the search
+  "aliexpress.com", "made-in-china.com", "amazon.ca", "linkedin.com", "tiktok.com",
+  "quora.com", "thomasnet.com", "bbb.org", "trustpilot.com",
 ]
 
 # Product-finder rules (Phase 2). Ferron's locked spec, November 29, 2026.

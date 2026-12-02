@@ -40,14 +40,25 @@ def as_row(query_id: str, country: str, result) -> dict:
     }
 
 
+SPIDRA_MAX_EXCLUDE = 20  # the API refuses more than 20 excluded domains per search
+
+
 def search_rows(client, qs: QuerySet, exclude: list[str], limit: int = 20) -> list[dict]:
-    """One row per web result, tagged with the query that found it."""
+    """One row per web result, tagged with the query that found it.
+
+    The first 20 exclusions are enforced by Spidra; any beyond that are dropped
+    here, so a long exclusion list never makes the request invalid."""
+    sent, local = exclude[:SPIDRA_MAX_EXCLUDE], {registrable_domain(d) for d in exclude}
     rows = []
     for q in qs.queries:
         found = client.search(
-            q.text, sources=["web"], limit=limit, country=q.country, exclude_domains=exclude
+            q.text, sources=["web"], limit=limit, country=q.country, exclude_domains=sent
         )
-        rows += [as_row(q.id, q.country, r) for r in (found.data.web or [])]
+        rows += [
+            as_row(q.id, q.country, r)
+            for r in (found.data.web or [])
+            if registrable_domain(r.url) not in local
+        ]
     return rows
 
 

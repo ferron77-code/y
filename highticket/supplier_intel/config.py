@@ -63,7 +63,9 @@ class Settings:
         return qs.max_per_country or self.max_per_country
 
     def exclude_for(self, qs: QuerySet) -> list[str]:
-        return sorted({*self.exclude_domains, *qs.exclude_domains})
+        """Global exclusions first, in their listed order (it decides which 20 go to
+        Spidra), then the query set's own."""
+        return list(dict.fromkeys([*self.exclude_domains, *qs.exclude_domains]))
 
 
 def _resolve(base: Path, value: str) -> Path:

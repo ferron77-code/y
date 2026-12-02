@@ -172,6 +172,7 @@ class FakeSpidra:
         self.batches, self.calls = {}, {"search": 0, "map": 0, "batch": 0}
 
     def search(self, text, **kw):
+        assert len(kw.get("exclude_domains") or []) <= 20, "Spidra refuses more than 20"
         self.calls["search"] += 1
         hits = [NS(url=u, title=t, position=i + 1) for i, (u, t) in enumerate(self.search_index.get(text, []))]
         return NS(data=NS(web=hits))
@@ -225,6 +226,7 @@ def env(tmp_path):
             ("https://saunablog.test/best-saunas", "10 best infrared saunas"),
             ("https://saunadepot.test/", "Sauna Depot"),
             ("https://deadsite.test/", "Dead Site Saunas"),
+            ("https://www.trustpilot.com/review/northsauna.test", "North Sauna reviews"),
         ],
         "barrel sauna manufacturer": [
             ("https://fjordheat.test/", "Fjord Heat | Barrel saunas"),
@@ -236,8 +238,10 @@ def env(tmp_path):
 
 def test_full_run_then_search(env):
     settings, qs, client, db = env
+    assert len(settings.exclude_for(qs)) > 20  # more than Spidra takes in one search
     summary = run_query_set(client, settings, qs, db, poll=0)
 
+    assert summary["results"] == 6  # the trustpilot result (exclusion #29) was dropped here
     assert summary["selected"] == 4  # the listicle is never selected
     assert summary["saved"] == 3  # the dead site's pages all failed
     saved = store.rows_for_set(db, "saunas")

@@ -1,0 +1,6 @@
+# Phase 1 — supplier-intelligence dataset. Python 3.11+ (uses tomllib).
+spidra==0.6.0
+tldextract>=5.3
+pycountry>=24.6
+# tests only
+pytest>=8

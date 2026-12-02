@@ -1,0 +1,7 @@
+# Secrets: the Spidra key lives here on Ferron's machine, never in git.
+.env
+# The dataset and every run's raw artifacts stay local.
+data/
+.venv/
+__pycache__/
+.pytest_cache/

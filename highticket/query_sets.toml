@@ -1,0 +1,105 @@
+# Query sets — one per $1,000+ category.
+#
+# Saunas and cold plunges are the first two runs, to prove the pipeline.
+# They are NOT the limit: copy a block, change the terms, set enabled = true,
+# and the dataset grows into another $1,000+ category.
+#
+# Each query is [id, search text, country hint]. The country hint leans results
+# toward a country; it is a hint, not a filter.
+#
+# price_band_low / price_band_high: the category's typical RETAIL range in USD.
+# It is set here, by a person, per category — never scraped (prices change fast
+# and are easy to get wrong). It is what lets `search --min-price 1000` work.
+# Every band below comes from creator claims in the research brief: verify it
+# against live retail listings before relying on it.
+#
+# seed_brands: names from the brief. The pipeline reports which of them search
+# turned up. They are names, not domains — put a domain in pin_domains only once
+# you have checked it is the brand's real site.
+
+[saunas]
+category = "Saunas (infrared, traditional, outdoor)"
+enabled = true
+price_band_low = 3000
+price_band_high = 9000
+price_band_source = "Brook Hiddink, Top 100 Products (2023): infrared saunas $3k-$9k. Creator claim; verify."
+# US-first run (mirrors Brook's US-made focus), so the per-country cap is lifted.
+max_per_country = 10
+queries = [
+  ["q1", "infrared sauna manufacturer", "us"],
+  ["q2", "outdoor barrel sauna manufacturer", "us"],
+  ["q3", "traditional home sauna kit manufacturer", "us"],
+  ["q4", "sauna company dealer program become an authorized dealer", "us"],
+  ["q5", "made in USA sauna manufacturer", "us"],
+  ["q6", "commercial sauna manufacturer wholesale", "us"],
+  ["q7", "infrared sauna manufacturer", "ca"],
+  ["q8", "sauna rooms and heaters distributor", "us"],
+]
+seed_brands = ["Clearlight", "Sunlighten", "Finnleo", "Almost Heaven", "Jacuzzi"]
+pin_domains = []
+block_domains = []
+
+[cold_plunges]
+category = "Cold plunge tubs and chillers"
+enabled = true
+price_band_low = 2500
+price_band_high = 15000
+price_band_source = "SupplierHQ demo via Brook (Sep 2025): $2,500 avg price; Brook Top 100 (2023): $5k-$15k. Creator claims, conflicting; verify."
+max_per_country = 10
+queries = [
+  ["q1", "cold plunge tub manufacturer", "us"],
+  ["q2", "cold plunge chiller manufacturer", "us"],
+  ["q3", "ice bath tub company made in USA", "us"],
+  ["q4", "cold plunge dealer program become a dealer", "us"],
+  ["q5", "commercial cold plunge manufacturer", "us"],
+  ["q6", "cold therapy tub wholesale supplier", "us"],
+  ["q7", "cold plunge tub manufacturer", "ca"],
+  ["q8", "contrast therapy sauna and cold plunge manufacturer", "us"],
+]
+seed_brands = ["Plunge", "Coldture", "Renu", "BlueCube", "Arctic"]
+pin_domains = []
+block_domains = []
+
+# ---- Next $1,000+ categories: templates, switched off until you confirm ----
+
+[golf_simulators]
+category = "Home golf simulators"
+enabled = false
+price_band_low = 15000
+price_band_high = 60000
+price_band_source = "Brook sales page: golf simulators $15,000+. Creator claim; verify."
+max_per_country = 10
+queries = [
+  ["q1", "golf simulator manufacturer", "us"],
+  ["q2", "home golf simulator enclosure manufacturer", "us"],
+  ["q3", "golf launch monitor and simulator dealer program", "us"],
+  ["q4", "golf simulator company become a dealer", "us"],
+  ["q5", "commercial golf simulator manufacturer", "us"],
+  ["q6", "golf simulator projector screen enclosure wholesale", "us"],
+  ["q7", "golf simulator manufacturer", "ca"],
+  ["q8", "indoor golf simulator distributor", "us"],
+]
+seed_brands = []
+pin_domains = []
+block_domains = []
+
+[massage_chairs]
+category = "Massage chairs"
+enabled = false
+price_band_low = 3000
+price_band_high = 15000
+price_band_source = "Brook sales page: massage chairs $3,000+. Creator claim; verify."
+max_per_country = 10
+queries = [
+  ["q1", "massage chair manufacturer", "us"],
+  ["q2", "luxury massage chair brand", "us"],
+  ["q3", "massage chair dealer program become a dealer", "us"],
+  ["q4", "massage chair wholesale distributor", "us"],
+  ["q5", "zero gravity massage chair company", "us"],
+  ["q6", "massage chair authorized retailer program", "us"],
+  ["q7", "massage chair manufacturer", "ca"],
+  ["q8", "commercial massage chair supplier", "us"],
+]
+seed_brands = []
+pin_domains = []
+block_domains = []

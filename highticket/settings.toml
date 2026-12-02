@@ -1,0 +1,47 @@
+# Settings for the High Ticket supplier-intelligence system.
+# Every threshold here is a setting, not a hard-coded truth — change the
+# number, re-run, no rebuild.
+
+[storage]
+db_path = "data/suppliers.sqlite"
+runs_dir = "data/runs"
+
+[pipeline]
+# Results asked for per search query. Search costs 1 credit per 10 results
+# actually returned, so 8 queries x 20 = at most 16 credits per query set.
+search_limit = 20
+# First run of a query set: how many suppliers to select. Twelve is a sample a
+# person can verify by hand in an afternoon (Spidra guide).
+selection_size = 12
+# Cap per country hint so one market does not fill the sample. Query sets that
+# are deliberately US-only override this (see query_sets.toml).
+max_per_country = 4
+# On refresh every known supplier is re-checked, plus up to this many newly
+# found ones — so the dataset grows a little every run.
+new_per_refresh = 4
+# Pages read per supplier: home, contact-or-about, dealer program.
+max_pages_per_supplier = 3
+map_search = "contact about dealer wholesale become a dealer retailer impressum"
+respect_robots = true
+batch_timeout_seconds = 900
+
+# Marketplaces, big-box retailers, directories and social sites are not a
+# supplier's own site. Spidra enforces this list.
+exclude_domains = [
+  "alibaba.com", "aliexpress.com", "made-in-china.com", "amazon.com", "amazon.ca",
+  "ebay.com", "walmart.com", "target.com", "costco.com", "homedepot.com", "lowes.com",
+  "wayfair.com", "overstock.com", "bestbuy.com", "samsclub.com",
+  "linkedin.com", "facebook.com", "instagram.com", "pinterest.com", "youtube.com",
+  "tiktok.com", "reddit.com", "wikipedia.org", "quora.com",
+  "thomasnet.com", "yelp.com", "houzz.com", "bbb.org", "trustpilot.com",
+]
+
+# Product-finder rules (Phase 2). Ferron's locked spec, November 29, 2026.
+# Phase 1 uses price_floor as the default for `search --min-price`.
+[thresholds]
+price_floor_usd = 1000            # anything at $1,000+ is high-ticket
+search_demand_min_monthly = 30000  # Ferron picked 30k (Brook: 10k in 2026 video, 30k in Feb 2025 thread)
+margin_min_pct = 20
+map_enforcement_required = true    # hard requirement, not a flag
+seasonality_peak_to_trough = 2.0   # peak > 2x trough = seasonal
+trend_must_not_fall = true

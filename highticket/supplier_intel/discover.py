@@ -129,13 +129,19 @@ def collect(rows: list[dict]) -> list[Candidate]:
 
 
 def seed_brand_report(candidates: list[Candidate], brands: list[str]) -> dict[str, list[str]]:
-    """Which named seed brands search surfaced, matched on domain or title."""
+    """Which named seed brands search surfaced. A match is the brand's own name as the
+    domain (plunge.com for Plunge), or a page title that starts with the brand
+    ("Clearlight® Saunas: ..."). Brand words that are also product words ("Plunge")
+    would otherwise match every site in the category."""
     report = {}
     for brand in brands:
         key = re.sub(r"[^a-z0-9]", "", brand.lower())
         report[brand] = [
             c.domain
             for c in candidates
-            if key and (key in c.domain.replace("-", "") or brand.lower() in (c.title or "").lower())
+            if key and (
+                c.domain.split(".")[0].replace("-", "") == key
+                or re.sub(r"[^a-z0-9]", "", (c.title or "").lower()).startswith(key)
+            )
         ]
     return report

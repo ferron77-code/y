@@ -351,3 +351,17 @@ def test_budget_check(tmp_path):
         _check_budget(poor, stages, pages=30)
     (stages.dir / "extract.batch-0.json").write_text("{}")  # already queued and paid
     _check_budget(poor, stages, pages=30)
+
+
+def test_seed_brands_match_the_brand_not_the_product_word():
+    from supplier_intel.discover import Candidate, seed_brand_report
+
+    cands = [
+        Candidate("plunge.com", "https://plunge.com/", "Plunge | Cold plunges"),
+        Candidate("plungezero.com", "https://plungezero.com/", "Plunge Zero tubs"),
+        Candidate("coldtub.test", "https://coldtub.test/", "Best cold plunge tubs"),
+        Candidate("infraredsauna.com", "https://infraredsauna.com/", "Clearlight® Saunas: Home"),
+    ]
+    got = seed_brand_report(cands, ["Plunge", "Clearlight", "Arctic Plunge"])
+    assert got == {"Plunge": ["plunge.com", "plungezero.com"],
+                   "Clearlight": ["infraredsauna.com"], "Arctic Plunge": []}

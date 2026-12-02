@@ -56,7 +56,7 @@ queries = [
   ["q7", "cold plunge tub manufacturer", "ca"],
   ["q8", "contrast therapy sauna and cold plunge manufacturer", "us"],
 ]
-seed_brands = ["Plunge", "Coldture", "Renu", "BlueCube", "Arctic"]
+seed_brands = ["Plunge", "Coldture", "Renu", "BlueCube", "Arctic Plunge"]
 pin_domains = []
 block_domains = []
 

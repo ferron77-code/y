@@ -56,6 +56,8 @@ def main(argv: list[str] | None = None) -> int:
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--settings", type=Path, help="settings.toml to use")
     p.add_argument("--query-sets", type=Path, help="query_sets.toml to use")
+    p.add_argument("--wait", type=float, metavar="SECONDS",
+                   help="how long to wait on each Spidra batch (default: settings.toml)")
     sub = p.add_subparsers(dest="cmd", required=True)
 
     sub.add_parser("sets")
@@ -74,6 +76,8 @@ def main(argv: list[str] | None = None) -> int:
     args = p.parse_args(argv)
 
     settings = load_settings(args.settings, args.query_sets)
+    if args.wait is not None:
+        settings.batch_timeout = args.wait
     db = store.open_db(settings.db_path)
 
     if args.cmd == "sets":

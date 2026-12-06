@@ -134,6 +134,16 @@ def link_set(db, domain: str, qs, candidate, now: str) -> None:
     })
 
 
+def apply_blocks(db, query_sets) -> list[str]:
+    """Mark every domain a query set blocks as 'blocked' (kept, never deleted; a
+    later unblock + refresh brings it back to 'active')."""
+    blocked = sorted({d for qs in query_sets for d in qs.block_domains})
+    for domain in blocked:
+        db.execute("UPDATE suppliers SET status = 'blocked' WHERE domain = ?", (domain,))
+    db.commit()
+    return blocked
+
+
 def mark_unreachable(db, domain: str) -> None:
     db.execute("UPDATE suppliers SET status = 'unreachable' WHERE domain = ?", (domain,))
 
@@ -174,7 +184,8 @@ def diff_runs(old: dict[str, dict], new: dict[str, dict]) -> dict:
 
 
 def search(db, text: str = "", country: str | None = None, min_price: float | None = None,
-           query_set: str | None = None, limit: int = 20) -> list[dict]:
+           query_set: str | None = None, limit: int = 20,
+           include_blocked: bool = False) -> list[dict]:
     """Ranked full-text search, filterable by country code, price floor and query set.
 
     The price floor matches a supplier when the top of a category band it belongs
@@ -182,6 +193,8 @@ def search(db, text: str = "", country: str | None = None, min_price: float | No
     words = re.findall(r"\w+", text or "")
     match = " ".join(f'"{w}"*' if len(w) >= 3 else f'"{w}"' for w in words)
     where, params = [], []
+    if not include_blocked:
+        where.append("COALESCE(s.status, 'active') != 'blocked'")
     if match:
         where.append("supplier_search MATCH ?")
         params.append(match)

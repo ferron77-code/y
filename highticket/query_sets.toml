@@ -58,7 +58,9 @@ queries = [
 ]
 seed_brands = ["Plunge", "Coldture", "Renu", "BlueCube", "Arctic Plunge"]
 pin_domains = []
-block_domains = []
+# Chinese factories from the first run (Dec 2, 2026): not US dealer-model brands.
+# Ferron's call, Dec 6, 2026. Blocked here = never re-selected, hidden from search.
+block_domains = ["syochi.com", "himalayaicetech.com", "lando-chillers.com", "coldtubchiller.com"]
 
 # ---- Next $1,000+ categories: templates, switched off until you confirm ----
 

@@ -365,3 +365,16 @@ def test_seed_brands_match_the_brand_not_the_product_word():
     got = seed_brand_report(cands, ["Plunge", "Clearlight", "Arctic Plunge"])
     assert got == {"Plunge": ["plunge.com", "plungezero.com"],
                    "Clearlight": ["infraredsauna.com"], "Arctic Plunge": []}
+
+
+def test_blocked_suppliers_hidden_and_never_reselected(env):
+    settings, qs, client, db = env
+    run_query_set(client, settings, qs, db, poll=0, run_id="r1")
+    assert any(r["domain"] == "saunadepot.test" for r in store.search(db, "sauna"))
+    qs.block_domains = ["saunadepot.test"]
+    assert store.apply_blocks(db, [qs]) == ["saunadepot.test"]
+    assert all(r["domain"] != "saunadepot.test" for r in store.search(db, "sauna"))
+    assert store.supplier_detail(db, "saunadepot.test")["supplier"]["status"] == "blocked"
+    summary = run_query_set(client, settings, qs, db, refresh=True, poll=0, run_id="r2")
+    assert all(c["domain"] != "saunadepot.test" for c in summary["diff"]["changed"])
+    assert store.supplier_detail(db, "saunadepot.test")["supplier"]["status"] == "blocked"

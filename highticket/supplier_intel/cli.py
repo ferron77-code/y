@@ -79,6 +79,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.wait is not None:
         settings.batch_timeout = args.wait
     db = store.open_db(settings.db_path)
+    store.apply_blocks(db, settings.query_sets.values())
 
     if args.cmd == "sets":
         rows = [{

@@ -1,4 +1,4 @@
-# High Ticket — Phase 1: supplier-intelligence dataset
+# High Ticket — supplier dataset (Phase 1) and product finder (Phase 2)
 
 Your own version of the asset behind Supplier HQ: a searchable SQLite dataset of
 suppliers for **$1,000+ products**, where every value points to the page it came
@@ -54,7 +54,7 @@ python3 -m venv .venv
 source .venv/bin/activate            # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 cp .env.example .env                 # then put your Spidra key in .env
-python -m pytest -q                  # 23 offline tests, no key, no credits
+python -m pytest -q                  # offline tests, no key, no credits, no key, no credits
 ```
 
 The key goes in `.env`, which git ignores. Never put it in code or a commit.
@@ -128,6 +128,48 @@ one Canada query), set its price band and source, set `enabled = true`, then
 30,000/month demand, 20% margin, MAP enforcement required, seasonality 2× —
 are already in `settings.toml`.
 
+## Phase 2: the product finder
+
+Finds products that **retail at $1,000+** in any category and judges each one
+against your rules in `settings.toml` (price floor $1,000; 30,000 searches a
+month; trend not falling; seasonality flagged; margin 20%+; MAP enforcement
+required). It uses no Spidra credits.
+
+Three inputs, each from the right place:
+
+| Input | Comes from | Why there |
+| --- | --- | --- |
+| Product ideas, retail price + link, keywords, brands | The research prompt in a Claude Project (`prompts/product_research_project.md`) | Brook's 9-product GPT, rebuilt for a broad $1,000+ sweep |
+| Search numbers, trend, seasonality | A **Google Keyword Planner** export (or Semrush) | AI tools can't give reliable search volumes, so the prompt is told never to |
+| Dealer cost / margin and MAP | You, from a brand's dealer price list or quote (`templates/verification_template.csv`) | Never scraped or guessed |
+
+```bash
+# 1. Paste prompts/product_research_project.md into a Claude Project (web search on),
+#    say "Sweep" or "Category: <anything>", save the answer as ideas.md
+python -m product_finder import-ideas ideas.md
+
+# 2. Get the keyword list, paste it into Google Keyword Planner
+#    ("Get search volume and forecasts"), download the CSV
+python -m product_finder keywords --missing
+python -m product_finder import-demand "Keyword Stats 2026-12-06.csv"
+
+# 3. Score and read the scorecard
+python -m product_finder report        # data/exports/product-scorecard.html and .csv
+
+# 4. As brands send dealer price lists, record margin and MAP, then re-score
+python -m product_finder import-verify verification.csv
+```
+
+Each product gets **go** (every rule passes), **check** (nothing fails, but a
+number is still missing, usually margin or MAP), or **no** (a rule fails), with
+every reason listed. A missing number is never filled in. The scorecard also
+shows how many suppliers for that product are already in your Phase 1 dataset
+and how many have a dealer program.
+
+Keyword Planner shows ranges ("10K–100K") instead of exact numbers unless the
+Google Ads account has spent; a range that straddles 30,000 is marked **check**,
+not passed.
+
 ## Files
 
 ```
@@ -144,5 +186,8 @@ supplier_intel/
   pipeline.py          the run and the refresh, resumable
   cli.py               the commands above
 scripts/refresh.sh, refresh.ps1   scheduled refresh
-tests/                 offline tests against a fake Spidra
+product_finder/        Phase 2: import ideas, keyword exports and verifications; score; report
+prompts/               the product-research prompt for a Claude Project
+templates/             blank ideas and verification CSVs
+tests/                 offline tests (fake Spidra, fake keyword exports)
 ```

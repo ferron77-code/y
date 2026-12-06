@@ -49,3 +49,9 @@ margin_min_pct = 20
 map_enforcement_required = true    # hard requirement, not a flag
 seasonality_peak_to_trough = 2.0   # peak > 2x trough = seasonal
 trend_must_not_fall = true
+# "Falling" = the last 3 months are more than this % below the same 3 months a
+# year earlier (or, with only 12 months of data, the second half below the first).
+trend_fall_tolerance_pct = 10
+# Which search number a product is judged on: "primary" = its main keyword
+# (conservative), "sum" = all its keywords added together.
+demand_measure = "primary"

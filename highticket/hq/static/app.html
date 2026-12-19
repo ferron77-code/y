@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1d3a34">
+<title>High Ticket HQ</title>
+<style>
+:root {
+  --bg:#f6f5f1; --fg:#1b1c1a; --muted:#696a63; --line:#e1dfd7; --card:#fff; --soft:#efede6;
+  --accent:#1d5c4f; --accent-fg:#fff; --accent-soft:#dcece7;
+  --go:#1f7a3f; --go-bg:#e2f2e7; --check:#8a5a00; --check-bg:#fbefd6; --no:#a32020; --no-bg:#fae2e2;
+  --shadow:0 1px 2px rgba(0,0,0,.06), 0 4px 14px rgba(0,0,0,.06);
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg:#141513; --fg:#ebeae4; --muted:#9e9d95; --line:#2c2d29; --card:#1c1d1a; --soft:#242521;
+  --accent:#5fb8a3; --accent-fg:#0f1a17; --accent-soft:#1d332d;
+  --go:#7fd39a; --go-bg:#16301f; --check:#f0c46a; --check-bg:#382c10; --no:#f39a9a; --no-bg:#3a1919;
+  --shadow:0 1px 2px rgba(0,0,0,.4); } }
+* { box-sizing:border-box; }
+html, body { margin:0; background:var(--bg); color:var(--fg);
+  font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+a { color:var(--accent); }
+button, input, select, textarea { font:inherit; color:inherit; }
+header { position:sticky; top:0; z-index:5; background:var(--bg); border-bottom:1px solid var(--line);
+  padding:10px 16px 0; padding-top:max(10px, env(safe-area-inset-top)); }
+.top { display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; max-width:1400px; margin:0 auto; }
+h1 { font-size:18px; margin:0; letter-spacing:-.01em; }
+.stats { color:var(--muted); font-size:13px; }
+@media (max-width:600px) { .stats { display:none; } }
+nav { display:flex; gap:4px; overflow-x:auto; max-width:1400px; margin:8px auto 0; scrollbar-width:none; }
+nav button { border:0; background:none; padding:10px 12px; border-bottom:2px solid transparent;
+  color:var(--muted); cursor:pointer; white-space:nowrap; font-weight:500; }
+nav button[aria-selected="true"] { color:var(--fg); border-color:var(--accent); }
+main { max-width:1400px; margin:0 auto; padding:16px; padding-bottom:max(32px, env(safe-area-inset-bottom)); }
+.bar { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px; }
+.bar input[type=search] { flex:1 1 220px; }
+input, select, textarea { background:var(--card); border:1px solid var(--line); border-radius:8px;
+  padding:9px 10px; min-height:40px; }
+textarea { width:100%; min-height:70px; resize:vertical; }
+.btn { border:1px solid var(--line); background:var(--card); border-radius:8px; padding:8px 12px;
+  cursor:pointer; min-height:40px; }
+.btn.primary { background:var(--accent); color:var(--accent-fg); border-color:var(--accent); }
+.btn.small { min-height:32px; padding:4px 10px; font-size:13px; }
+.grid { display:grid; gap:12px; grid-template-columns:repeat(auto-fill, minmax(290px, 1fr)); }
+.card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px; box-shadow:var(--shadow); }
+.card.click { cursor:pointer; }
+.card.click:hover { border-color:var(--accent); }
+.card h3 { margin:0 0 2px; font-size:16px; }
+.muted { color:var(--muted); font-size:13px; }
+.row { display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
+.badge { font-size:12px; padding:2px 8px; border-radius:999px; background:var(--soft); color:var(--muted); white-space:nowrap; }
+.badge.dealer, .badge.both { background:var(--go-bg); color:var(--go); }
+.badge.affiliate { background:var(--check-bg); color:var(--check); }
+.badge.research { background:var(--accent-soft); color:var(--accent); }
+.pill { font-size:12px; font-weight:700; padding:2px 9px; border-radius:999px; text-transform:uppercase; letter-spacing:.03em; }
+.pill.go { color:var(--go); background:var(--go-bg); } .pill.check { color:var(--check); background:var(--check-bg); }
+.pill.no { color:var(--no); background:var(--no-bg); }
+dl.kv { display:grid; grid-template-columns:auto 1fr; gap:4px 12px; margin:10px 0 0; font-size:14px; }
+dl.kv dt { color:var(--muted); } dl.kv dd { margin:0; font-variant-numeric:tabular-nums; }
+ul.reasons { margin:8px 0 0; padding-left:18px; font-size:13px; }
+li.fail { color:var(--no); } li.check { color:var(--check); } li.flag { color:var(--muted); }
+.chips { display:flex; gap:6px; flex-wrap:wrap; margin:6px 0; }
+.chip { border:1px solid var(--line); border-radius:999px; padding:6px 12px; background:var(--card); cursor:pointer; }
+.chip[aria-pressed="true"] { background:var(--accent); color:var(--accent-fg); border-color:var(--accent); }
+.range { position:relative; height:6px; background:var(--soft); border-radius:3px; margin:6px 0 2px; }
+.range span { position:absolute; top:0; bottom:0; background:var(--accent); border-radius:3px; opacity:.7; }
+.range i { position:absolute; top:-3px; width:2px; height:12px; background:var(--fg); }
+svg.spark { width:100%; height:36px; display:block; }
+.empty { padding:24px; text-align:center; color:var(--muted); border:1px dashed var(--line); border-radius:10px; }
+/* board */
+.board { display:flex; gap:12px; overflow-x:auto; padding-bottom:12px; scroll-snap-type:x mandatory;
+  -webkit-overflow-scrolling:touch; min-height:60vh; }
+.col { flex:0 0 280px; background:var(--soft); border-radius:10px; padding:10px; scroll-snap-align:start;
+  display:flex; flex-direction:column; }
+@media (max-width:600px) { .col { flex-basis:86vw; } }
+.col h2 { font-size:13px; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); margin:2px 4px 10px;
+  display:flex; justify-content:space-between; }
+.cards { display:flex; flex-direction:column; gap:8px; min-height:80px; flex:1; }
+.bcard { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:10px 10px 10px 4px;
+  display:flex; gap:6px; box-shadow:var(--shadow); }
+.bcard .grip { width:28px; flex:0 0 28px; display:flex; align-items:center; justify-content:center;
+  color:var(--muted); cursor:grab; touch-action:none; user-select:none; font-size:18px; border-radius:6px; }
+.bcard .grip:active { cursor:grabbing; background:var(--soft); }
+.bcard .body { flex:1; min-width:0; cursor:pointer; }
+.bcard .body b { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.ghost { position:fixed; pointer-events:none; z-index:50; opacity:.92; transform:rotate(2deg); box-shadow:0 10px 30px rgba(0,0,0,.25); }
+.placeholder { border:2px dashed var(--accent); border-radius:8px; min-height:48px; background:var(--accent-soft); }
+.col.over { outline:2px solid var(--accent); outline-offset:-2px; }
+.due { color:var(--check); } .overdue { color:var(--no); font-weight:600; }
+/* drawer */
+.scrim { position:fixed; inset:0; background:rgba(0,0,0,.35); z-index:20; display:none; }
+.drawer { position:fixed; top:0; right:0; bottom:0; width:min(620px, 100vw); background:var(--bg); z-index:21;
+  transform:translateX(100%); transition:transform .2s ease; overflow-y:auto; border-left:1px solid var(--line);
+  padding:16px; padding-top:max(16px, env(safe-area-inset-top)); padding-bottom:max(40px, env(safe-area-inset-bottom)); }
+.open .scrim { display:block; } .open .drawer { transform:none; }
+.drawer h2 { margin:0; font-size:20px; } .drawer h4 { margin:22px 0 8px; font-size:13px; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); }
+.close { position:sticky; top:0; float:right; }
+.form { display:grid; gap:8px; grid-template-columns:1fr 1fr; }
+.form label { display:flex; flex-direction:column; gap:4px; font-size:13px; color:var(--muted); }
+.form .full { grid-column:1 / -1; }
+@media (max-width:520px) { .form { grid-template-columns:1fr; } }
+table.facts { width:100%; border-collapse:collapse; font-size:13px; }
+table.facts td { border-top:1px solid var(--line); padding:6px 4px; vertical-align:top; }
+.note { font-size:13px; background:var(--soft); border-radius:8px; padding:8px 10px; margin:6px 0; }
+.toast { position:fixed; left:50%; bottom:20px; transform:translateX(-50%); background:var(--fg); color:var(--bg);
+  padding:10px 16px; border-radius:8px; z-index:60; display:none; max-width:90vw; }
+.sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
+</style>
+</head>
+<body>
+<header>
+  <div class="top"><h1>High Ticket HQ</h1><span class="stats" id="stats"></span></div>
+  <nav role="tablist">
+    <button role="tab" data-view="suppliers" aria-selected="true">Suppliers</button>
+    <button role="tab" data-view="distributors">Distributors</button>
+    <button role="tab" data-view="products">Product explorer</button>
+    <button role="tab" data-view="board">Outreach board</button>
+  </nav>
+</header>
+<main id="main"></main>
+<div id="shell"><div class="scrim" id="scrim"></div><aside class="drawer" id="drawer" aria-label="Details"></aside></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+"use strict";
+const $ = (s, el = document) => el.querySelector(s);
+const state = { view: "suppliers", overview: null, niche: null, filters: { q: "", set: "", model: "" } };
+
+function h(tag, attrs, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v == null || v === false) continue;
+    if (k === "class") el.className = v;
+    else if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
+    else if (k === "href") { if (/^https?:\/\//i.test(v)) el.setAttribute("href", v); }
+    else el.setAttribute(k, v === true ? "" : v);
+  }
+  for (const kid of kids.flat()) if (kid != null && kid !== false) el.append(kid instanceof Node ? kid : String(kid));
+  return el;
+}
+const link = (url, text) => url && /^https?:\/\//i.test(url)
+  ? h("a", { href: url, target: "_blank", rel: "noopener noreferrer" }, text || url.replace(/^https?:\/\/(www\.)?/, "").slice(0, 60)) : (text || "");
+const money = v => v == null || v === "" ? "—" : "$" + Math.round(v).toLocaleString();
+const num = v => v == null ? "—" : Math.round(v).toLocaleString();
+const pct = (v, sign) => v == null ? "—" : (sign && v > 0 ? "+" : "") + Math.round(v) + "%";
+function toast(msg) { const t = $("#toast"); t.textContent = msg; t.style.display = "block"; clearTimeout(t._t); t._t = setTimeout(() => t.style.display = "none", 3200); }
+
+async function api(path, body) {
+  const res = await fetch(path, body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {});
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || res.statusText);
+  return data;
+}
+
+async function loadOverview() {
+  const o = state.overview = await api("/api/overview");
+  $("#stats").textContent = `${o.suppliers} suppliers · ${o.dealer_programs} with dealer programs · ${o.products} products · ${o.keywords_measured} keywords measured · ${o.on_board} on the board`;
+}
+
+function show(view) {
+  state.view = view;
+  document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-selected", b.dataset.view === view));
+  try { localStorage.setItem("hq_view", view); } catch (e) {}
+  ({ suppliers: () => renderSuppliers("supplier"), distributors: () => renderSuppliers("distributor"),
+     products: renderProducts, board: renderBoard })[view]();
+}
+document.querySelectorAll("nav button").forEach(b => b.addEventListener("click", () => show(b.dataset.view)));
+
+/* ---------- suppliers and distributors ---------- */
+async function renderSuppliers(kind) {
+  const main = $("#main"), f = state.filters;
+  const sets = state.overview ? state.overview.query_sets : [];
+  const list = h("div", { class: "grid" });
+  const refresh = async () => {
+    const qs = new URLSearchParams({ kind, q: f.q, set: f.set, model: f.model });
+    const rows = await api("/api/suppliers?" + qs);
+    list.replaceChildren(...(rows.length ? rows.map(supplierCard) :
+      [h("div", { class: "empty" }, kind === "distributor" ? "No distributors match. Add them with `hq import-research`." : "No suppliers match.")]));
+  };
+  let timer;
+  main.replaceChildren(
+    h("div", { class: "bar" },
+      h("input", { type: "search", placeholder: kind === "distributor" ? "Search distributors" : "Search suppliers, products, places", value: f.q, "aria-label": "Search",
+        oninput: e => { f.q = e.target.value; clearTimeout(timer); timer = setTimeout(refresh, 200); } }),
+      h("select", { "aria-label": "Category", onchange: e => { f.set = e.target.value; refresh(); } },
+        h("option", { value: "" }, "All categories"), sets.map(s => h("option", { value: s, selected: s === f.set }, s.replace(/_/g, " ")))),
+      h("select", { "aria-label": "Partner program", onchange: e => { f.model = e.target.value; refresh(); } },
+        [["", "Any program"], ["dealer", "Dealer program"], ["both", "Dealer + affiliate"], ["affiliate", "Affiliate only"], ["unknown", "Unknown"]]
+          .map(([v, t]) => h("option", { value: v, selected: v === f.model }, t)))),
+    kind === "distributor" ? h("p", { class: "muted" }, "Businesses that sell to stores rather than shoppers: distributors, wholesale marketplaces and retailers with a trade program.") : "",
+    list);
+  await refresh();
+}
+
+function supplierCard(s) {
+  const model = s.partner_model || "unknown";
+  return h("div", { class: "card click", tabindex: 0, role: "button", onclick: () => openSupplier(s.domain),
+      onkeydown: e => { if (e.key === "Enter") openSupplier(s.domain); } },
+    h("div", { class: "row", style: "justify-content:space-between" },
+      h("h3", {}, s.name || s.domain),
+      s.stage ? h("span", { class: "badge" }, stageLabel(s.stage)) : ""),
+    h("div", { class: "muted" }, s.domain, [s.city, s.region, s.country_code].filter(Boolean).length ? " · " + [s.city, s.region, s.country_code].filter(Boolean).join(", ") : ""),
+    h("div", { class: "row", style: "margin-top:8px" },
+      h("span", { class: "badge " + model }, { dealer: "dealer program", both: "dealer + affiliate", affiliate: "affiliate only" }[model] || "program unknown"),
+      h("span", { class: "badge" }, s.business_type),
+      s.origin === "research" ? h("span", { class: "badge research" }, "from research") : "",
+      s.research_notes && s.origin !== "research" ? h("span", { class: "badge research" }, "research notes") : ""),
+    s.offering ? h("p", { class: "muted", style: "margin:8px 0 0" }, s.offering.slice(0, 160)) : "",
+    h("dl", { class: "kv" },
+      h("dt", {}, "Margin"), h("dd", {}, s.margin_pct != null ? pct(s.margin_pct) + " (verified)" : "not verified"),
+      h("dt", {}, "MAP"), h("dd", {}, s.map_policy),
+      h("dt", {}, "Categories"), h("dd", {}, s.sets || "—"),
+      h("dt", {}, "Contacts"), h("dd", {}, s.contacts ? String(s.contacts) : "none yet")));
+}
+
+const stageLabel = k => (state.overview?.stages.find(s => s.key === k) || {}).label || k;
+
+/* ---------- supplier drawer ---------- */
+function openDrawer(...kids) {
+  const parts = kids.flat(Infinity).filter(k => k != null && k !== false && k !== "");
+  $("#drawer").replaceChildren(h("button", { class: "btn small close", onclick: closeDrawer, "aria-label": "Close" }, "Close"), ...parts);
+  document.body.classList.add("open"); $("#drawer").scrollTop = 0;
+}
+function closeDrawer() { document.body.classList.remove("open"); if (state.view === "board") renderBoard(); }
+$("#scrim").addEventListener("click", closeDrawer);
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeDrawer(); });
+
+async function openSupplier(domain) {
+  let d;
+  try { d = await api("/api/supplier?domain=" + encodeURIComponent(domain)); } catch (e) { return toast(e.message); }
+  const s = d.supplier, facts = Object.fromEntries(d.facts.map(f => [f.field, f]));
+  const fact = k => facts[k] ? h("div", { class: "note" }, facts[k].value, h("div", { class: "muted" }, "scraped · ", facts[k].grounding || "", " · ", link(facts[k].source_url, "source"))) : null;
+  const label = { dealer_program_text: "Dealer program", affiliate_program_text: "Affiliate program", program_url: "Program page", notes: "Notes" };
+  const research = d.research.filter(r => label[r.field]).map(r => h("div", { class: "note" }, h("b", {}, label[r.field] + ": "),
+    r.field === "program_url" ? link(r.value) : r.value,
+    h("div", { class: "muted" }, "research · ", (r.noted_at || "").slice(0, 10), " · ", link(r.source_url, "source"))));
+  const home = (d.pages.find(p => p.role === "home") || {}).url || ("https://" + s.domain);
+
+  // outreach
+  const c = d.card;
+  const stageSel = h("select", { "aria-label": "Board stage" }, h("option", { value: "" }, "Not on the board"),
+    state.overview.stages.map(st => h("option", { value: st.key, selected: c && c.stage === st.key }, st.label)));
+  stageSel.addEventListener("change", async () => {
+    try {
+      if (!stageSel.value) await api("/api/board/remove", { domain: s.domain });
+      else await api("/api/board/move", { domain: s.domain, stage: stageSel.value });
+      toast("Board updated"); loadOverview(); openSupplier(s.domain);
+    } catch (e) { toast(e.message); }
+  });
+  const cardForm = h("form", { class: "form", onsubmit: async e => {
+      e.preventDefault(); const fd = Object.fromEntries(new FormData(e.target));
+      try { await api("/api/board/update", { domain: s.domain, ...fd }); toast("Saved"); openSupplier(s.domain); } catch (err) { toast(err.message); } } },
+    h("label", {}, "Next step", h("input", { name: "next_step", value: c?.next_step || "", placeholder: "e.g. email dealers@ about application" })),
+    h("label", {}, "Due", h("input", { name: "next_date", type: "date", value: c?.next_date || "" })),
+    h("label", { class: "full" }, "Notes", h("textarea", { name: "notes" }, c?.notes || "")),
+    h("label", { class: "full" }, "Add to activity log", h("input", { name: "log", placeholder: "e.g. called, left voicemail" })),
+    h("div", { class: "full" }, h("button", { class: "btn primary" }, c ? "Save" : "Save and add to board")));
+
+  // terms
+  const t = d.terms || {};
+  const termsForm = h("form", { class: "form", onsubmit: async e => {
+      e.preventDefault(); const fd = Object.fromEntries(new FormData(e.target));
+      try { await api("/api/terms", { domain: s.domain, ...fd }); toast("Terms saved"); openSupplier(s.domain); } catch (err) { toast(err.message); } } },
+    h("label", {}, "Dealer margin %", h("input", { name: "dealer_margin_pct", inputmode: "decimal", value: t.dealer_margin_pct ?? "", placeholder: "from the price list" })),
+    h("label", {}, "MAP policy", h("select", { name: "map_policy" }, ["unknown", "enforced", "not enforced"].map(v => h("option", { value: v, selected: (t.map_policy || "unknown") === v }, v)))),
+    h("label", { class: "full" }, "Dealer pricing", h("input", { name: "dealer_pricing", value: t.dealer_pricing || "", placeholder: "e.g. 35% off MSRP, net 30, freight included" })),
+    h("label", {}, "Minimum order", h("input", { name: "min_order", value: t.min_order || "" })),
+    h("label", {}, "Application link", h("input", { name: "application_url", type: "url", value: t.application_url || "" })),
+    h("label", {}, "Source", h("input", { name: "source", value: t.source || "", placeholder: "price list Jan 2027, email from rep" })),
+    h("label", {}, "Verified by", h("input", { name: "verified_by", value: t.verified_by || "" })),
+    h("label", { class: "full" }, "Notes", h("textarea", { name: "notes" }, t.notes || "")),
+    h("div", { class: "full" }, h("button", { class: "btn primary" }, "Save terms"),
+      t.verified_at ? h("span", { class: "muted" }, "  last saved " + t.verified_at.slice(0, 10)) : ""));
+
+  // contacts
+  const contactForm = h("form", { class: "form", onsubmit: async e => {
+      e.preventDefault(); const fd = Object.fromEntries(new FormData(e.target));
+      try { await api("/api/contacts", { domain: s.domain, ...fd }); toast("Contact added"); openSupplier(s.domain); } catch (err) { toast(err.message); } } },
+    h("label", {}, "Kind", h("select", { name: "kind" },
+      [["role_email", "Shared inbox (sales@, dealers@)"], ["phone", "Phone"], ["form", "Contact form link"], ["person", "A person (you need a source)"], ["address", "Address"]]
+        .map(([v, l]) => h("option", { value: v }, l)))),
+    h("label", {}, "Label", h("input", { name: "label", placeholder: "e.g. Dealer applications" })),
+    h("label", { class: "full" }, "Value", h("input", { name: "value", required: true })),
+    h("label", { class: "full" }, "Source", h("input", { name: "source", placeholder: "where you got it: their contact page, business card, their reply" })),
+    h("div", { class: "full" }, h("button", { class: "btn" }, "Add contact")));
+
+  openDrawer(
+    h("h2", {}, s.name || s.domain),
+    h("div", { class: "muted" }, link(home, s.domain), " · ", s.business_type || "unknown", " · ", [s.city, s.region, s.country_code].filter(Boolean).join(", ") || "location unknown",
+      s.origin === "research" ? " · added from research, not yet scraped" : ""),
+    h("div", { class: "row", style: "margin-top:10px" }, h("span", { class: "badge " + (s.partner_model || "unknown") }, s.partner_model || "unknown"), stageSel),
+    s.offering ? h("p", {}, s.offering) : "",
+    h("h4", {}, "Partner program"),
+    fact("dealer_program_text") || (s.dealer_program_text && s.origin === "research" ? null : h("div", { class: "muted" }, "No dealer program text from the scrape.")),
+    fact("affiliate_program_text"), research,
+    h("h4", {}, "Dealer terms (from a person, never scraped)"), termsForm,
+    d.verifications.length ? h("div", {}, h("h4", {}, "Product verifications"), d.verifications.map(v =>
+      h("div", { class: "note" }, h("b", {}, v.product), ` · margin ${pct(v.margin_pct)} · MAP ${v.map_enforced || "unknown"} · `, v.verified_by || "", " ", (v.verified_at || "").slice(0, 10)))) : "",
+    h("h4", {}, "Contacts"),
+    d.contacts.length ? d.contacts.map(ct => h("div", { class: "note row", style: "justify-content:space-between" },
+      h("span", {}, h("b", {}, ct.label || ct.kind), " · ", ct.kind === "form" ? link(ct.value) : ct.value,
+        ct.source ? h("span", { class: "muted" }, " · " + ct.source) : ""),
+      h("button", { class: "btn small", onclick: async () => { await api("/api/contacts/delete", { id: ct.id }); openSupplier(s.domain); } }, "Remove")))
+      : h("div", { class: "muted" }, "No contacts yet. Shared inboxes and contact forms only, unless a person gave you their details."),
+    contactForm,
+    h("h4", {}, "Outreach"), cardForm,
+    d.log.length ? h("div", {}, d.log.map(l => h("div", { class: "muted" }, (l.at || "").slice(0, 16).replace("T", " "), " · ",
+      l.to_stage && l.from_stage ? `${stageLabel(l.from_stage)} → ${stageLabel(l.to_stage)}` : "", l.note || ""))) : "",
+    d.products.length ? h("div", {}, h("h4", {}, "Products in its categories"), h("div", { class: "chips" }, d.products.map(p => h("span", { class: "badge" }, `${p.name} · ${money(p.typical_price_usd || p.price_low_usd)}`)))) : "",
+    d.facts.length ? h("div", {}, h("h4", {}, "Scraped facts"), h("table", { class: "facts" }, d.facts.map(f =>
+      h("tr", {}, h("td", { class: "muted" }, f.field.replace(/_/g, " ")), h("td", {}, f.value), h("td", { class: "muted" }, f.grounding || "", " ", link(f.source_url, "src")))))) : "",
+    h("h4", {}, "Categories"), d.sets.map(x => h("div", { class: "muted" }, `${x.query_set.replace(/_/g, " ")} · retail band ${money(x.price_band_low)}–${money(x.price_band_high)} · last seen ${(x.last_seen || "").slice(0, 10)}`)));
+}
+
+/* ---------- product explorer ---------- */
+function spark(series) {
+  if (!series || series.length < 2) return null;
+  const max = Math.max(...series), min = Math.min(...series), w = 120, hgt = 30;
+  const pts = series.map((v, i) => `${(i / (series.length - 1)) * w},${hgt - ((v - min) / ((max - min) || 1)) * (hgt - 4) - 2}`).join(" ");
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("viewBox", `0 0 ${w} ${hgt}`); svg.setAttribute("preserveAspectRatio", "none"); svg.setAttribute("class", "spark");
+  svg.setAttribute("role", "img"); svg.setAttribute("aria-label", "Searches over the last 12 months");
+  const pl = document.createElementNS(svg.namespaceURI, "polyline");
+  pl.setAttribute("points", pts); pl.setAttribute("fill", "none"); pl.setAttribute("stroke", "var(--accent)"); pl.setAttribute("stroke-width", "2");
+  pl.setAttribute("vector-effect", "non-scaling-stroke"); svg.append(pl); return svg;
+}
+
+async function renderProducts() {
+  const data = await api("/api/products" + (state.niche ? "?niche=" + encodeURIComponent(state.niche) : ""));
+  const all = await (state.niche ? api("/api/products") : Promise.resolve(data));
+  const items = data.products, top = Math.max(1, ...items.map(p => p.price_high || p.price || 0));
+  const counts = { go: 0, check: 0, no: 0 }; items.forEach(p => counts[p.status]++);
+  $("#main").replaceChildren(
+    h("div", { class: "chips", role: "group", "aria-label": "Niche" },
+      h("button", { class: "chip", "aria-pressed": !state.niche, onclick: () => { state.niche = null; renderProducts(); } }, "All niches"),
+      all.niches.map(n => h("button", { class: "chip", "aria-pressed": state.niche === n, onclick: () => { state.niche = n; renderProducts(); } }, n))),
+    h("p", { class: "muted" }, `${items.length} products · ${counts.go} go · ${counts.check} need a number · ${counts.no} fail. Prices come from the product's source link; searches from your Keyword Planner export; margin and MAP from a dealer price list. Nothing is estimated.`),
+    items.length ? h("div", { class: "grid" }, items.map(p => productCard(p, top))) : h("div", { class: "empty" }, "No products yet. Run `python -m product_finder import-ideas <file>`."));
+}
+
+function productCard(p, top) {
+  const lo = p.price_low ?? p.price, hi = p.price_high ?? p.price;
+  const range = lo != null ? h("div", { class: "range", title: `${money(lo)} – ${money(hi)}` },
+    h("span", { style: `left:${(lo / top) * 100}%;width:${Math.max(1, ((hi - lo) / top) * 100)}%` }),
+    p.price != null ? h("i", { style: `left:${(p.price / top) * 100}%` }) : "") : "";
+  const demand = p.demand != null ? num(p.demand) + "/mo" : (p.keywords.some(k => k.volume_low != null) ? "range only" : "needs keyword data");
+  const details = h("details", {}, h("summary", { class: "muted" }, "Keywords, stores and notes"),
+    h("table", { class: "facts" }, p.keywords.map(k => h("tr", {}, h("td", {}, k.keyword, k.is_primary ? " (main)" : ""),
+      h("td", {}, k.monthly_volume != null ? num(k.monthly_volume) : k.volume_low != null ? `${num(k.volume_low)}–${num(k.volume_high)}` : "—")))),
+    p.stores.length ? h("p", { class: "muted" }, "Selling it now: " + p.stores.join(", ")) : "",
+    p.store_names.length ? h("p", { class: "muted" }, "Store name ideas: " + p.store_names.join(", ")) : "",
+    p.reason ? h("p", { class: "muted" }, p.reason) : "", p.notes ? h("p", { class: "muted" }, p.notes) : "");
+  return h("div", { class: "card" },
+    h("div", { class: "row", style: "justify-content:space-between" }, h("h3", {}, p.name), h("span", { class: "pill " + p.status }, p.status)),
+    h("div", { class: "muted" }, p.niche, p.bucket ? " · " + p.bucket.replace("_", " ") : ""),
+    h("dl", { class: "kv" },
+      h("dt", {}, "Price"), h("dd", {}, p.price_source ? link(p.price_source, money(p.price)) : money(p.price), lo != null && hi !== lo ? h("span", { class: "muted" }, `  ${money(lo)}–${money(hi)}`) : ""),
+      h("dt", {}, "Searches"), h("dd", {}, demand, p.demand_keyword ? h("span", { class: "muted" }, "  " + p.demand_keyword) : ""),
+      h("dt", {}, "Trend"), h("dd", {}, pct(p.trend_pct, true)),
+      h("dt", {}, "Seasonal"), h("dd", {}, p.seasonal == null ? "—" : p.seasonal ? "yes" : "no", p.peaks.length ? h("span", { class: "muted" }, "  peaks " + p.peaks.join(", ")) : ""),
+      h("dt", {}, "Margin"), h("dd", {}, p.margin_pct != null ? pct(p.margin_pct) : "not verified"),
+      h("dt", {}, "MAP"), h("dd", {}, p.map || "unknown"),
+      h("dt", {}, "Suppliers"), h("dd", {}, `${p.dealer_suppliers} with dealer programs of ${p.suppliers}`)),
+    range, spark(p.series),
+    p.complementary.length ? h("div", {}, h("div", { class: "muted", style: "margin-top:8px" }, "Complementary"), h("div", { class: "chips" }, p.complementary.map(c => h("span", { class: "badge" }, c)))) : "",
+    p.brands.length ? h("div", { class: "muted" }, "Brands: " + p.brands.join(", ")) : "",
+    h("ul", { class: "reasons" }, p.fails.map(x => h("li", { class: "fail" }, x)), p.checks.map(x => h("li", { class: "check" }, x)), p.flags.map(x => h("li", { class: "flag" }, x))),
+    details);
+}
+
+/* ---------- outreach board ---------- */
+async function renderBoard() {
+  const data = await api("/api/board");
+  const today = new Date().toISOString().slice(0, 10);
+  const board = h("div", { class: "board", id: "board" }, data.stages.map(st =>
+    h("section", { class: "col", "data-stage": st.key, "aria-label": st.label },
+      h("h2", {}, h("span", {}, st.label), h("span", {}, String(st.cards.length))),
+      h("div", { class: "cards" }, st.cards.map(c => boardCard(c, today))))));
+  const total = data.stages.reduce((n, s) => n + s.cards.length, 0);
+  $("#main").replaceChildren(
+    h("p", { class: "muted" }, "Drag a card by its dotted handle to move it. On a phone, hold the handle and drag; the board scrolls sideways at the edges. Tap a card to open the supplier, set the next step, or change its stage."),
+    total ? board : h("div", { class: "empty" }, "The board is empty. Open a supplier and pick a stage, or use `hq board add <domain>`."));
+}
+
+function boardCard(c, today) {
+  const due = c.next_date ? h("div", { class: c.next_date < today ? "overdue" : c.next_date === today ? "due" : "muted" }, "Due " + c.next_date) : "";
+  const grip = h("div", { class: "grip", "aria-label": "Drag to move", title: "Drag to move" });
+  grip.innerHTML = '<svg width="12" height="18" viewBox="0 0 12 18" aria-hidden="true" fill="currentColor"><circle cx="3" cy="3" r="1.6"/><circle cx="9" cy="3" r="1.6"/><circle cx="3" cy="9" r="1.6"/><circle cx="9" cy="9" r="1.6"/><circle cx="3" cy="15" r="1.6"/><circle cx="9" cy="15" r="1.6"/></svg>';
+  const el = h("div", { class: "bcard", "data-domain": c.domain }, grip,
+    h("div", { class: "body", tabindex: 0, role: "button", onclick: () => openSupplier(c.domain), onkeydown: e => { if (e.key === "Enter") openSupplier(c.domain); } },
+      h("b", {}, c.name || c.domain),
+      h("div", { class: "muted" }, c.domain),
+      h("div", { class: "row", style: "margin-top:4px" }, h("span", { class: "badge " + (c.partner_model || "unknown") }, c.partner_model || "unknown"),
+        c.dealer_margin_pct != null ? h("span", { class: "badge" }, pct(c.dealer_margin_pct) + " margin") : "",
+        c.contacts ? h("span", { class: "badge" }, c.contacts + " contact" + (c.contacts > 1 ? "s" : "")) : ""),
+      c.next_step ? h("div", { class: "muted", style: "margin-top:4px" }, "Next: " + c.next_step) : "", due));
+  grip.addEventListener("pointerdown", e => startDrag(e, el));
+  return el;
+}
+
+let drag = null;
+function startDrag(e, el) {
+  if (e.button > 0) return;
+  e.preventDefault();
+  const r = el.getBoundingClientRect();
+  const ghost = el.cloneNode(true); ghost.classList.add("ghost");
+  Object.assign(ghost.style, { width: r.width + "px", left: r.left + "px", top: r.top + "px" });
+  const ph = h("div", { class: "placeholder" }); ph.style.height = r.height + "px";
+  // keep the card in the page (hidden) so a finger's pointer events keep arriving
+  el.before(ph); el.style.display = "none"; document.body.append(ghost);
+  drag = { el, ghost, ph, dx: e.clientX - r.left, dy: e.clientY - r.top, x: e.clientX, y: e.clientY };
+  const board = $("#board"); if (board) board.style.scrollSnapType = "none";
+  window.addEventListener("pointermove", onDrag); window.addEventListener("pointerup", endDrag, { once: true }); window.addEventListener("pointercancel", endDrag, { once: true });
+  drag.timer = setInterval(autoScroll, 30);
+}
+function onDrag(e) {
+  if (!drag) return;
+  drag.x = e.clientX; drag.y = e.clientY;
+  drag.ghost.style.left = (e.clientX - drag.dx) + "px"; drag.ghost.style.top = (e.clientY - drag.dy) + "px";
+  placeAt(e.clientX, e.clientY);
+}
+function placeAt(x, y) {
+  const under = document.elementFromPoint(x, y);
+  const col = under && under.closest(".col");
+  document.querySelectorAll(".col.over").forEach(c => c !== col && c.classList.remove("over"));
+  if (!col) return;
+  col.classList.add("over");
+  const list = $(".cards", col);
+  const after = [...list.querySelectorAll(".bcard")].find(c => { if (c === drag.el) return false; const b = c.getBoundingClientRect(); return y < b.top + b.height / 2; });
+  if (after) list.insertBefore(drag.ph, after); else list.append(drag.ph);
+}
+function autoScroll() {
+  const board = $("#board"); if (!board || !drag) return;
+  const b = board.getBoundingClientRect(), edge = 48;
+  const left = board.scrollLeft, top = window.scrollY;
+  if (drag.x > b.right - edge) board.scrollLeft += 14; else if (drag.x < b.left + edge) board.scrollLeft -= 14;
+  if (drag.y > window.innerHeight - edge) window.scrollBy(0, 12); else if (drag.y < edge + 60) window.scrollBy(0, -12);
+  if (board.scrollLeft !== left || window.scrollY !== top) placeAt(drag.x, drag.y);  // the column under the finger changed
+}
+async function endDrag() {
+  if (!drag) return;
+  const { el, ghost, ph, timer } = drag; drag = null; clearInterval(timer);
+  window.removeEventListener("pointermove", onDrag);
+  document.querySelectorAll(".col.over").forEach(c => c.classList.remove("over"));
+  const col = ph.closest(".col");
+  let next = ph.nextElementSibling; if (next === el) next = el.nextElementSibling;
+  ghost.remove(); ph.replaceWith(el); el.style.display = "";
+  const board = $("#board"); if (board) board.style.scrollSnapType = "";
+  try {
+    await api("/api/board/move", { domain: el.dataset.domain, stage: col.dataset.stage, before: next && next.dataset.domain || null });
+  } catch (err) { toast(err.message); }
+  renderBoard(); loadOverview();
+}
+
+/* ---------- start ---------- */
+(async () => {
+  try { await loadOverview(); } catch (e) { $("#main").replaceChildren(h("div", { class: "empty" }, "Could not reach the HQ server: " + e.message)); return; }
+  let v = "suppliers"; try { v = localStorage.getItem("hq_view") || v; } catch (e) {}
+  show(["suppliers", "distributors", "products", "board"].includes(v) ? v : "suppliers");
+})();
+</script>
+</body>
+</html>

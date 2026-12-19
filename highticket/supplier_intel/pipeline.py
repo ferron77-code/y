@@ -85,7 +85,7 @@ def run_query_set(client, settings: Settings, qs: QuerySet, db, *, refresh: bool
     mode = "refresh" if refresh else "run"
     print(f"[{qs.name}] {mode} {run_id}")
 
-    before = store.rows_for_set(db, qs.name)
+    before = store.rows_for_set(db, qs.name, scraped_only=True)
     known = sorted(before) if refresh else []
 
     # 1. search with the whole query set
@@ -165,7 +165,7 @@ def run_query_set(client, settings: Settings, qs: QuerySet, db, *, refresh: bool
 
     # 8. what a person should check, and what changed
     sheet = write_worksheet(worksheet_rows(records), stages.dir / "worksheet.csv")
-    after = store.rows_for_set(db, qs.name)
+    after = store.rows_for_set(db, qs.name, scraped_only=True)
     diff = store.diff_runs(before, {d: r for d, r in after.items() if d in {x["domain"] for x in records}})
     diff["unreachable"] = unreachable
     diff["no_longer_in_search"] = sorted(d for d in known if not by_domain.get(d) or not by_domain[d].queries)

@@ -92,7 +92,7 @@ def main(argv: list[str] | None = None) -> int:
 
     elif args.cmd == "estimate":
         qs = settings.query_set(args.set)
-        known = len(store.rows_for_set(db, qs.name)) if args.refresh else 0
+        known = len(store.rows_for_set(db, qs.name, scraped_only=True)) if args.refresh else 0
         print(json.dumps(estimate(settings, qs, known, args.refresh), indent=2))
 
     elif args.cmd == "run":

@@ -77,7 +77,10 @@ def open_db(path: str | Path = ":memory:") -> sqlite3.Connection:
 
 
 # Columns added after a dataset may already exist: added in place, nothing lost.
-LATER_COLUMNS = {"suppliers": {"affiliate_program_text": "TEXT", "partner_model": "TEXT"}}
+# origin: NULL for a supplier the pipeline scraped, 'research' for one added by
+# hand from research (hq import-research) and not yet scraped.
+LATER_COLUMNS = {"suppliers": {"affiliate_program_text": "TEXT", "partner_model": "TEXT",
+                               "origin": "TEXT"}}
 
 
 def _add_missing_columns(db) -> None:
@@ -148,11 +151,13 @@ def mark_unreachable(db, domain: str) -> None:
     db.execute("UPDATE suppliers SET status = 'unreachable' WHERE domain = ?", (domain,))
 
 
-def rows_for_set(db, query_set: str) -> dict[str, dict]:
-    """{domain: supplier row} for every supplier a query set covers."""
+def rows_for_set(db, query_set: str, scraped_only: bool = False) -> dict[str, dict]:
+    """{domain: supplier row} for every supplier a query set covers. scraped_only
+    leaves out suppliers added from research, so a refresh never spends credits on
+    them unless they are pinned in query_sets.toml."""
     sql = (
         "SELECT s.* FROM suppliers s JOIN supplier_sets m ON m.domain = s.domain "
-        "WHERE m.query_set = ?"
+        "WHERE m.query_set = ?" + (" AND s.origin IS NULL" if scraped_only else "")
     )
     return {r["domain"]: dict(r) for r in db.execute(sql, (query_set,))}
 
@@ -212,7 +217,7 @@ def search(db, text: str = "", country: str | None = None, min_price: float | No
         where.append(f"EXISTS (SELECT 1 FROM supplier_sets m WHERE {' AND '.join(cond)})")
     sql = (
         "SELECT s.domain, s.name, s.business_type, s.partner_model, s.city, s.region, s.country_code, "
-        "s.offering, s.status, s.last_seen, "
+        "s.offering, s.status, s.last_seen, s.origin, "
         "(SELECT group_concat(m2.query_set || ' $' || CAST(m2.price_band_low AS INT) || '-' "
         "|| CAST(m2.price_band_high AS INT), '; ') FROM supplier_sets m2 "
         "WHERE m2.domain = s.domain) AS sets, "

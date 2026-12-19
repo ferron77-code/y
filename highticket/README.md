@@ -1,4 +1,4 @@
-# High Ticket — supplier dataset (Phase 1) and product finder (Phase 2)
+# High Ticket — supplier dataset, product finder and HQ app
 
 Your own version of the asset behind Supplier HQ: a searchable SQLite dataset of
 suppliers for **$1,000+ products**, where every value points to the page it came
@@ -170,6 +170,51 @@ Keyword Planner shows ranges ("10K–100K") instead of exact numbers unless the
 Google Ads account has spent; a range that straddles 30,000 is marked **check**,
 not passed.
 
+## High Ticket HQ: the app
+
+One local web app over the same database, covering what Supplier HQ sells:
+a supplier database, a distributor database (with dealer margin, pricing and
+contacts per supplier), search demand per product, a product explorer by niche,
+and a drag-and-drop outreach board. It works on a phone. All code is written
+from scratch; the data comes from your own scrapes, public pages and research.
+
+```
+python -m hq serve            # prints a link like http://127.0.0.1:8765/?key=...
+python -m hq serve --lan      # same, but a phone on the same Wi-Fi can open it
+```
+
+Open the printed link once; after that the page remembers the access key. With
+`--lan`, anyone on that Wi-Fi who has the link can open it, so use it at home.
+
+| Tab | What it shows |
+| --- | --- |
+| Suppliers | Brands and makers: dealer/affiliate program, location, categories, verified margin and MAP, contacts, board stage. Tap one for the full record: scraped facts with their sources, research notes, dealer terms form, contacts, outreach notes and history. |
+| Distributors | Businesses that sell to stores: distributors, wholesale marketplaces, retailers with a trade program. |
+| Product explorer | Every product by niche: price and range (linked to its source), searches per month with a 12-month line, trend, seasonal peak months, margin, MAP, suppliers, complementary products, go/check/no with reasons. |
+| Outreach board | To contact → Contacted → Replied → Applied → Approved / Not a fit. Drag by the dotted handle (on a phone: hold and drag; the board scrolls at the edges). Tap a card for next step, due date, notes and a log. |
+
+Adding data:
+
+```
+python -m hq import-research research/suppliers-2026-12-19.csv   # brands/distributors from research
+python -m hq import-terms terms.csv        # templates/terms_template.csv: margin, pricing, MAP, minimums
+python -m hq import-contacts contacts.csv  # templates/contacts_template.csv
+python -m hq board                         # the board in the terminal; also add/move/remove
+```
+
+Rules the app enforces:
+
+- **Research never overwrites a scrape.** A research row for a supplier already
+  scraped is kept as a note beside it, with its source link. New suppliers from
+  research are marked "from research", and the scheduled refresh does **not**
+  spend Spidra credits on them. To have one scraped, add it to `pin_domains` in
+  `query_sets.toml` (about 13 credits each).
+- **Margin, dealer pricing and MAP come from a person** (a price list, a dealer
+  agreement, a rep's email), with a source. Nothing is scraped or estimated.
+- **Contacts are entered by hand, never scraped.** A shared inbox (sales@,
+  dealers@, info@) is accepted. An address that looks like a person's is refused
+  unless it is entered as a person with a source (their card, their reply).
+
 ## Files
 
 ```
@@ -187,7 +232,9 @@ supplier_intel/
   cli.py               the commands above
 scripts/refresh.sh, refresh.ps1   scheduled refresh
 product_finder/        Phase 2: import ideas, keyword exports and verifications; score; report
+hq/                    the HQ app: tables, imports, views, web server, static/app.html
+research/              research files: product ideas, suppliers and distributors, with sources
 prompts/               the product-research prompt for a Claude Project
-templates/             blank ideas and verification CSVs
+templates/             blank ideas, verification, terms and contacts CSVs
 tests/                 offline tests (fake Spidra, fake keyword exports)
 ```

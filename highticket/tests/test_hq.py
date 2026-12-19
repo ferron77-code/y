@@ -229,3 +229,15 @@ def test_web_app_needs_key_and_round_trips(db, tmp_path):
             assert r.geturl() == base + "/" and "High Ticket HQ" in r.read().decode()
     finally:
         server.shutdown()
+
+
+def test_export_page_bundles_data_and_drops_server_calls(db, tmp_path):
+    from hq.page import export
+    store.add_card(db, "finnleo.com", NOW)
+    page, data = export(db, {}, NOW, tmp_path / "out")
+    html = page.read_text()
+    assert "<!doctype" not in html.lower() and html.startswith("<title>High Ticket HQ</title>")
+    assert 'name="claude:search"' in html and "fetch(path" not in html and 'fetch("hq-data.json")' in html
+    b = json.loads(data.read_text())
+    assert [c["domain"] for c in b["cards"]] == ["finnleo.com"]
+    assert "finnleo.com" in b["details"] and b["suppliers"][0]["_text"]

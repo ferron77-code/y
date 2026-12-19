@@ -44,6 +44,8 @@ def main(argv=None) -> int:
     s.add_argument("--key", help="fixed access key (default: a new random one each start)")
     for name in ("import-research", "import-terms", "import-contacts"):
         sub.add_parser(name).add_argument("file", type=Path)
+    e = sub.add_parser("export-page", help="write a stand-alone copy for a private claude.ai page")
+    e.add_argument("out", type=Path)
     b = sub.add_parser("board")
     b.add_argument("action", nargs="?", choices=("show", "add", "move", "remove"), default="show")
     b.add_argument("domain", nargs="?")
@@ -67,6 +69,13 @@ def main(argv=None) -> int:
             server.serve_forever()
         except KeyboardInterrupt:
             pass
+        return 0
+
+    if args.cmd == "export-page":
+        from .page import export
+        page, data = export(db, settings.thresholds, now(), args.out)
+        print(f"wrote {page} and {data} ({data.stat().st_size // 1024} KB).")
+        print("The data holds contacts: publish it only as a private page.")
         return 0
 
     if args.cmd == "import-research":

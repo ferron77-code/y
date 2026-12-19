@@ -154,7 +154,7 @@ async function api(path, body) {
 
 async function loadOverview() {
   const o = state.overview = await api("/api/overview");
-  $("#stats").textContent = `${o.suppliers} suppliers · ${o.dealer_programs} with dealer programs · ${o.products} products · ${o.keywords_measured} keywords measured · ${o.on_board} on the board`;
+  $("#stats").textContent = `${o.suppliers} suppliers · ${o.dealer_programs} with dealer programs · ${o.products} products · ${o.keywords_measured} keywords measured · ${o.terms_verified} verified terms · ${o.on_board} on the board`;
 }
 
 function show(view) {
@@ -270,7 +270,7 @@ async function openSupplier(domain) {
     h("label", {}, "Verified by", h("input", { name: "verified_by", value: t.verified_by || "" })),
     h("label", { class: "full" }, "Notes", h("textarea", { name: "notes" }, t.notes || "")),
     h("div", { class: "full" }, h("button", { class: "btn primary" }, "Save terms"),
-      t.verified_at ? h("span", { class: "muted" }, "  last saved " + t.verified_at.slice(0, 10)) : ""));
+      h("span", { class: "muted" }, t.verified_by ? `  verified by ${t.verified_by} ${(t.verified_at || "").slice(0, 10)}` : "  not verified: public-source info only")));
 
   // contacts
   const contactForm = h("form", { class: "form", onsubmit: async e => {

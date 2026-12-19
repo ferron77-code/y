@@ -1,0 +1,50 @@
+domain,kind,label,value,source,added_by
+plunge.com,phone,Sales line,(888) 860-0572,https://plunge.com/pages/contact,claude-research 2026-12-19
+plunge.com,form,Retailer / distributor application,https://plunge.com/pages/retailer-application,https://plunge.com/pages/retailer-application,claude-research 2026-12-19
+plunge.com,form,Sales inquiry form,https://plunge.com/pages/contact,https://plunge.com/pages/contact,claude-research 2026-12-19
+plunge.com,form,Book a sales call,https://plunge.com/pages/schedule-a-call,https://plunge.com/pages/schedule-a-call,claude-research 2026-12-19
+plunge.com,form,Plunge for Business contact,https://business.plunge.com/pages/contact,web search result 2026-12-19 (page not opened),claude-research 2026-12-19
+infraredsauna.com,role_email,Commercial / business sales,commercial@infraredsauna.com,infraredsauna.com business pages via web search 2026-12-19 (page not opened),claude-research 2026-12-19
+infraredsauna.com,role_email,General info,info@infraredsauna.com,infraredsauna.com via web search 2026-12-19 (page not opened),claude-research 2026-12-19
+infraredsauna.com,phone,Business sales (ext. 3000),800-798-1779 x3000,infraredsauna.com business pages via web search 2026-12-19 (page not opened),claude-research 2026-12-19
+infraredsauna.com,form,Resellers page,https://infraredsauna.com/resellers,web search result 2026-12-19 (page not opened),claude-research 2026-12-19
+infraredsauna.com,form,Business pricing request,https://infraredsauna.com/business-pricing-2,web search result 2026-12-19 (page not opened),claude-research 2026-12-19
+infraredsauna.com,address,Head office,"1077 Eastshore Highway, Berkeley, CA 94710",infraredsauna.com via web search 2026-12-19,claude-research 2026-12-19
+almostheaven.com,role_email,Sales,sales@almostheaven.com,https://almostheaven.com/pages/customer-support (search snippet 2026-12-19),claude-research 2026-12-19
+almostheaven.com,phone,Main line,888-355-3050,https://almostheaven.com/ (page saved 2026-12-02),claude-research 2026-12-19
+almostheaven.com,form,Contact our sales team,https://almostheaven.com/pages/contact-our-sales-team,https://almostheaven.com/pages/contact-our-sales-team,claude-research 2026-12-19
+almostheaven.com,person,"Director of Sales & Service, North America (no direct email published; reach via sales@)",Kellen Mouw,https://almostheaven.com/pages/contact-our-sales-team,claude-research 2026-12-19
+almostheaven.com,person,"Customer Service and Sales Manager (no direct email published)",Hailey Larsen,https://almostheaven.com/pages/contact-our-sales-team,claude-research 2026-12-19
+finnleo.com,form,Become a dealer,https://www.finnleo.com/become-a-dealer,https://www.finnleo.com/become-a-dealer (page saved 2026-12-02),claude-research 2026-12-19
+finnleo.com,form,Contact us,https://www.finnleo.com/contact-us,https://www.finnleo.com/contact-us,claude-research 2026-12-19
+finnleo.com,address,Head office (Sauna360 Inc),"575 Cokato Street East, Cokato, MN 55321",https://www.finnleo.com/ (page saved 2026-12-02),claude-research 2026-12-19
+sunhomesaunas.com,form,Wholesale inquiry,https://sunhomesaunas.com/pages/commercial-saunas-cold-plunges,https://sunhomesaunas.com/pages/commercial-saunas-cold-plunges (search snippet 2026-12-19),claude-research 2026-12-19
+sunhomesaunas.com,phone,Talk to an expert,844-728-6200,https://sunhomesaunas.com/pages/commercial-saunas-cold-plunges (search snippet 2026-12-19),claude-research 2026-12-19
+leisurecraft.com,form,Become a dealer,https://leisurecraft.com/dealer,https://leisurecraft.com/llms.txt (search snippet 2026-12-19),claude-research 2026-12-19
+superiorsaunas.com,role_email,Customer service & sales,info@superiorsaunas.com,https://superiorsaunas.com/pages/contact-us,claude-research 2026-12-19
+superiorsaunas.com,role_email,Technical help,help@superiorsaunas.com,https://superiorsaunas.com/pages/contact-us,claude-research 2026-12-19
+superiorsaunas.com,phone,Main line,(715) 685-1468,https://superiorsaunas.com/pages/contact-us,claude-research 2026-12-19
+superiorsaunas.com,address,Head office,"68670 State Farm Rd, Ashland, WI 54806",https://superiorsaunas.com/ (page saved 2026-12-02),claude-research 2026-12-19
+saunaplace.com,role_email,Sales,sales@saunaplace.com,https://www.saunaplace.com/pages/contact,claude-research 2026-12-19
+saunaplace.com,role_email,Customer service,customerservice@saunaplace.com,https://www.saunaplace.com/pages/contact,claude-research 2026-12-19
+saunaplace.com,phone,Main line,(931) 213-7512,https://www.saunaplace.com/pages/contact,claude-research 2026-12-19
+saunaplace.com,phone,Second line,(931) 634-0285,https://www.saunaplace.com/pages/contact,claude-research 2026-12-19
+saunaplace.com,form,Trade partners program,https://www.saunaplace.com/pages/trade-partners,https://www.saunaplace.com/pages/trade-partners,claude-research 2026-12-19
+saunaplace.com,form,Industry partners,https://www.saunaplace.com/pages/industry-partners,https://www.saunaplace.com/pages/industry-partners,claude-research 2026-12-19
+bsaunasusa.com,role_email,General info,info@bsaunasusa.com,https://bsaunasusa.com/contact-us/,claude-research 2026-12-19
+bsaunasusa.com,phone,Main line,1 (888) 316-5792,https://bsaunasusa.com/contact-us/,claude-research 2026-12-19
+bsaunasusa.com,address,Head office,"6989 South Transit Road, Lockport, NY 14094",https://bsaunasusa.com/contact-us/,claude-research 2026-12-19
+saunaray.com,phone,Main line,1-877-992-1100,https://saunaray.com/contact/,claude-research 2026-12-19
+saunaray.com,form,Contact form,https://saunaray.com/contact/,https://saunaray.com/contact/,claude-research 2026-12-19
+redwoodoutdoors.com,phone,Main line,1-800-567-8036,https://www.redwoodoutdoors.com/pages/contact,claude-research 2026-12-19
+redwoodoutdoors.com,form,Affiliate program (impact.com),https://www.redwoodoutdoors.com/pages/affiliate,https://www.redwoodoutdoors.com/pages/affiliate,claude-research 2026-12-19
+morozkoforge.com,role_email,Affiliate and general inquiries,info@morozkoforge.com,https://www.morozkoforge.com/affiliates (page saved 2026-12-02),claude-research 2026-12-19
+podcompany.com,role_email,General,hello@podcompany.com,https://podcompany.com/ (page saved 2026-12-02),claude-research 2026-12-19
+dynamicsaunasdirect.com,phone,Main line,909-212-5555,https://dynamicsaunasdirect.com (search snippet 2026-12-19),claude-research 2026-12-19
+sweatkingdom.com,form,Dealer / reseller program,https://sweatkingdom.com/pages/partner-with-sweat-kingdom,https://sweatkingdom.com/pages/partner-with-sweat-kingdom (page saved 2026-12-02),claude-research 2026-12-19
+icecapcoldplunge.com,form,Wholesale request,https://icecapcoldplunge.com/wholesale/,https://icecapcoldplunge.com/wholesale/ (page saved 2026-12-02),claude-research 2026-12-19
+icecapcoldplunge.com,address,Head office,"16460 Southpark Dr, Westfield, IN 46074",https://icecapcoldplunge.com/contact/ (page saved 2026-12-02),claude-research 2026-12-19
+chillygoattubs.com,form,Business inquiry,https://chillygoattubs.com/pages/business-contact,web search result 2026-12-19 (page not opened),claude-research 2026-12-19
+chillygoattubs.com,role_email,Master Spas dealership opportunities (parent company),sales@masterspas.com,https://masterspas.com/contact-us (search snippet 2026-12-19),claude-research 2026-12-19
+coldtub.com,form,Contact us,https://www.coldtub.com/pages/contact-us,https://www.coldtub.com/pages/contact-us (page saved 2026-12-02),claude-research 2026-12-19
+coldtub.com,address,Head office,"251 Mayfield Dr., Smyrna, TN 37167",https://www.coldtub.com/ (page saved 2026-12-02),claude-research 2026-12-19

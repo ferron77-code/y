@@ -125,8 +125,9 @@ def put_terms(db, domain: str, values: dict, now: str) -> None:
         "min_order": values.get("min_order") or None,
         "application_url": values.get("application_url") or None,
         "notes": values.get("notes") or None, "source": values.get("source") or None,
+        # Only a named person makes terms verified. Public-source rows keep both empty.
         "verified_by": values.get("verified_by") or None,
-        "verified_at": values.get("verified_at") or now,
+        "verified_at": (values.get("verified_at") or now) if values.get("verified_by") else None,
     })
     supplier_store.put(db, "supplier_terms", row)
     db.commit()

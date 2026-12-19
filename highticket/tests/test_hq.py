@@ -129,6 +129,17 @@ def test_contacts_and_terms_imports(db, tmp_path):
     assert s["margin_pct"] == 32 and s["contacts"] == 2
 
 
+def test_public_source_terms_stay_unverified(db):
+    store.put_terms(db, "finnleo.com", {"application_url": "https://www.finnleo.com/become-a-dealer",
+                                        "source": "public page"}, NOW)
+    row = db.execute("SELECT * FROM supplier_terms").fetchone()
+    assert row["verified_by"] is None and row["verified_at"] is None and row["map_policy"] == "unknown"
+    o = views.overview(db)
+    assert o["terms_verified"] == 0 and o["terms_recorded"] == 1
+    store.put_terms(db, "finnleo.com", {"dealer_margin_pct": "30", "verified_by": "Ferron"}, NOW)
+    assert views.overview(db)["terms_verified"] == 1
+
+
 def test_board_moves_keep_order_and_log(db, tmp_path):
     import_research(db, research_file(tmp_path), SETS, NOW)
     for d in ("finnleo.com", "infraredsauna.com", "havenofheat.com"):

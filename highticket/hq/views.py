@@ -162,7 +162,9 @@ def overview(db) -> dict:
         "from_research": one("SELECT count(*) FROM suppliers WHERE origin = 'research'"),
         "products": one("SELECT count(*) FROM products"),
         "keywords_measured": one("SELECT count(*) FROM keyword_demand"),
-        "terms_verified": one("SELECT count(*) FROM supplier_terms"),
+        "terms_verified": one("SELECT count(*) FROM supplier_terms WHERE verified_by IS NOT NULL "
+                               "AND dealer_margin_pct IS NOT NULL"),
+        "terms_recorded": one("SELECT count(*) FROM supplier_terms"),
         "on_board": one("SELECT count(*) FROM outreach"),
         "query_sets": [r[0] for r in db.execute("SELECT DISTINCT query_set FROM supplier_sets ORDER BY 1")],
         "stages": [{"key": k, "label": label} for k, label in store.STAGES],

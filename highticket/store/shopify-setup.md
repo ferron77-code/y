@@ -27,4 +27,8 @@ Brands that publish an affiliate program, so you can show their real products no
 | Health Mate, infraredsauna.com (infrared saunas) | Affiliate and dealer | Not reviewed |
 | Chilly GOAT (cold plunges) | Affiliate | Not checked, no saved page text |
 
-Apply to each program first. Use only the photos and copy the program allows, and add an affiliate disclosure to every page that links out.
+What the programs actually say (from their pages saved 2026-12-02):
+- Redwood Outdoors (redwoodoutdoors.com/pages/affiliate): $250 commission per referred sale, plus a $250 coupon for buyers you refer. Says it suits influencers and brand advocates; you enroll and their team contacts you. Treat the figures as their claim.
+- Morozko Forge (morozkoforge.com/affiliates): no open sign-up. It says to contact them directly about affiliate partnerships.
+
+Plan agreed 2026-12-28: buying guides first, plus Redwood Outdoors and Morozko Forge as featured picks. Apply to each program first. Use only the photos and copy the program allows, and add an affiliate disclosure to every page that links out.

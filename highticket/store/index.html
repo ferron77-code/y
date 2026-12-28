@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Iron Home Wellness</title>
-<meta name="claude:search" content="A mock-up online store for home saunas and cold plunges. Visitors browse sauna and cold plunge collections, open product pages, read shipping and returns policies and send a question. Warm cedar and ice-blue bands with an illustrated barrel sauna and plunge tub in the snow; a storefront like a premium Shopify shop.">
+<meta name="claude:search" content="A mock-up online store for home saunas and cold plunges. Visitors browse sauna and cold plunge collections, read buying guides, open product pages, read shipping and returns policies and send a question. Warm cedar and ice-blue bands with an illustrated barrel sauna and plunge tub in the snow; a storefront like a premium Shopify shop.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -55,7 +55,7 @@ form{display:grid;gap:12px;max-width:560px}
 label{font-weight:600;display:grid;gap:4px}
 input,textarea{font:16px Barlow,sans-serif;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
 textarea{min-height:130px}
-.doc{max-width:760px}.doc h3{margin-top:1.2em}
+.doc>*{max-width:760px}.doc h3{margin-top:1.2em}
 footer{background:var(--cedar2);color:var(--on);padding-block:36px;margin-top:24px}
 footer .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 footer a{display:block;padding:6px 0;color:#f6dcc6}
@@ -67,7 +67,7 @@ footer a{display:block;padding:6px 0;color:#f6dcc6}
 <body>
 <header><div class="wrap">
 <a class="logo" href="#"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="12" width="26" height="16" rx="3" fill="#7b3f1e"/><path d="M2 14 15 3l13 11" fill="none" stroke="#0c74a6" stroke-width="3" stroke-linejoin="round"/><path d="M9 22c2-3 4 3 6 0s4 3 6 0" stroke="#fff4ea" stroke-width="2" fill="none"/></svg><span><b>Iron Home</b> Wellness</span></a>
-<nav id="nav"><a href="#saunas">Saunas</a><a href="#cold-plunges">Cold plunges</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+<nav id="nav"><a href="#saunas">Saunas</a><a href="#cold-plunges">Cold plunges</a><a href="#guides">Guides</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
 </div></header>
 
 <div id="hero" class="hero"><div class="wrap">
@@ -110,7 +110,7 @@ footer a{display:block;padding:6px 0;color:#f6dcc6}
 
 <footer><div class="wrap">
 <div><div class="logo" style="color:var(--on)">Iron Home Wellness</div><p class="small" style="color:#f6dcc6">Home saunas and cold plunges. Florida, USA.</p></div>
-<div><a href="#saunas">Saunas</a><a href="#cold-plunges">Cold plunges</a><a href="#about">About us</a><a href="#contact">Contact</a></div>
+<div><a href="#saunas">Saunas</a><a href="#cold-plunges">Cold plunges</a><a href="#guides">Buying guides</a><a href="#about">About us</a><a href="#contact">Contact</a></div>
 <div><a href="#shipping">Shipping and delivery</a><a href="#returns">Returns and warranty</a><a href="#privacy">Privacy policy</a><a href="#terms">Terms of service</a></div>
 </div></footer>
 
@@ -131,6 +131,32 @@ const POL={
  privacy:["Privacy policy",[["What we collect","Your name, contact details, delivery address and order details, so we can fulfil your order and answer questions."],["Who we share it with","Only the maker and freight carrier for your order, and our payment processor. We do not sell your information."],["Your choices","Email us to see, correct or delete your information."]]],
  terms:["Terms of service",[["Orders","An order is accepted when we confirm it by email. Prices and availability can change until then."],["Installation","Electrical work for hard-wired heaters and chillers must be done by a licensed electrician."],["Contact","Questions about these terms go to the contact page."]]]
 };
+const G=[
+ {id:"choose-sauna",title:"How to choose a home sauna",sum:"Traditional or infrared, indoors or out, and what size, wood and heater to look for.",parts:[
+  ["Traditional or infrared","A traditional sauna heats the air with a heater and a bed of stones, usually to somewhere between 150 and 195 °F, and you can pour water on the stones for a burst of steam. An infrared sauna warms your body directly with heat panels. It runs cooler, often around 120 to 150 °F, warms up faster and many small models plug into a normal outlet. If you want the classic hot, steamy sauna, go traditional. If you want something gentler that fits in a spare room, look at infrared."],
+  ["Indoors or outdoors","Outdoor saunas need a level, solid base such as a concrete pad, pavers or compacted gravel, and a roof that sheds rain. Indoor saunas need a floor that copes with some moisture and a little ventilation. Measure the space and the path in: doors, gates and stairs all have to fit the crates."],
+  ["Size","The seat count on a listing is a snug fit. If you want to lie down or sauna with family, go one size up."],
+  ["Wood","Cedar resists rot and has a strong, pleasant smell, which is why it is common outdoors. Thermally modified wood stays stable through heat and weather. Hemlock and basswood are common indoors and have almost no smell, which some people prefer."],
+  ["The heater and your power supply","Traditional electric heaters usually need a 240 V circuit put in by an electrician. Read our power guide before you choose."],
+  ["The full cost","Add delivery, a base or pad, any electrical work and permits to the sticker price. Ask us for a total before you order."]]},
+ {id:"power",title:"120 V or 240 V: what power your sauna or plunge needs",sum:"Which models plug in, which need an electrician, and what to check at your panel.",parts:[
+  ["Infrared saunas","Many one- and two-person infrared saunas plug into a standard 120 V outlet, and makers often ask for a dedicated 15 or 20 amp circuit so nothing else trips it. Larger infrared models can need more. The manual lists the exact circuit."],
+  ["Traditional saunas","Most electric heaters for home saunas run on 240 V and are hard-wired on a circuit sized for the heater. A licensed electrician must install it, and your town may require a permit. Wood-burning heaters need no power but have chimney and clearance rules of their own."],
+  ["Cold plunges","Many plunge chillers run on a standard 120 V outlet. Outlets near water generally need GFCI protection, and makers warn against extension cords. Larger chillers can need a dedicated circuit."],
+  ["Before you buy","Find out how far the spot is from your electrical panel and whether the panel has room for a new circuit. Send us a photo of your panel and we will help you check what the model needs."],
+  ["Who has the final word","This guide is general. The maker's manual and a licensed electrician decide what your home needs."]]},
+ {id:"florida",title:"Saunas and cold plunges in Florida",sum:"Heat, humidity, salt air and hurricane season: what to plan for in a Florida backyard.",parts:[
+  ["Humidity and rain","Pick an outdoor sauna with a proper roof and overhang, raise it off the ground so air moves underneath, and keep the wood finished as the maker suggests. Shade helps both the wood and your comfort."],
+  ["Hurricane season","Follow the maker's anchoring instructions, and have a plan to secure or cover the sauna and plunge before a storm. Check your county and HOA rules on backyard structures and setbacks before you order."],
+  ["Near the coast","Salt air corrodes metal. Stainless steel grade 316 holds up better than 304, and rinsing metal parts now and then helps."],
+  ["Keeping a plunge cold in summer","A chiller works harder when the air is hot. Put it in shade with room to breathe, keep the insulated cover on between uses, and consider a stronger chiller if you want near-freezing water in August. Expect it to run more in summer than a northern buyer's does."],
+  ["Garages and indoor spots","Florida garages get very hot, which makes a chiller work harder. A fan or vent helps, and indoor spots near a floor drain make water changes easier."],
+  ["Water care","Warm weather helps bacteria grow faster, so keep up with the filter, sanitizer and cover the maker recommends."]]}
+];
+const PICKS=[
+ {name:"Redwood Outdoors",what:"Cedar and thermowood saunas and cold plunges, shipped from Kent, Washington.",url:"https://www.redwoodoutdoors.com/",kind:"barrel"},
+ {name:"Morozko Forge",what:"Cold plunges that make ice for plunging at 33 °F, with chlorine-free ozone disinfection.",url:"https://www.morozkoforge.com/",kind:"steel"}
+];
 const $=s=>document.querySelector(s),fmt=n=>"$"+n.toLocaleString("en-US");
 const BG={barrel:"#f3e3d3",cabin:"#efe2d2",infrared:"#f6e8dc",plunge:"#dceff7",steel:"#e1edf2",portable:"#dfeef3"};
 function art(k){
@@ -148,20 +174,23 @@ function art(k){
 const card=p=>'<a class="card" href="#product-'+p.id+'">'+art(p.kind)+'<div><h3>'+p.name+'</h3><span class="price">'+fmt(p.price)+'</span> <span class="muted small">· ships in '+p.specs[p.specs.length-1][1]+'</span></div></a>';
 const sample='<p class="muted small">Sample listings for layout. Real models and prices go in once brand price lists arrive.</p>';
 const V={
- home:()=>'<section class="wrap"><div class="cols"><a class="tile s" href="#saunas"><h2>Saunas</h2><span>Barrel, cabin and infrared, indoor and outdoor</span></a><a class="tile c" href="#cold-plunges"><h2>Cold plunges</h2><span>Chilled tubs that hold 37 to 60 °F year-round</span></a></div></section><section class="wrap" style="padding-top:0"><h2>Popular right now</h2>'+sample+'<div class="grid">'+[P[0],P[4],P[2],P[5]].map(card).join("")+'</div></section><section class="band"><div class="wrap"><h2>How buying from us works</h2><ol class="steps"><li><b>Pick a model</b>Tell us your space and power supply and we narrow it down.</li><li><b>Confirm the details</b>We check the specs and lead time with the maker before you pay.</li><li><b>Freight delivery</b>The carrier calls to book a window and delivers to your curb.</li><li><b>Setup help</b>Assembly guides, electrician checklists and warranty claims handled for you.</li></ol></div></section><section class="wrap"><h2>Talk to us before you buy</h2><p>Not sure whether you need 120 V or 240 V, or what fits a Florida backyard? Send a question and we answer within one business day.</p><a class="btn" href="#contact">Ask a question</a></section>',
+ home:()=>'<section class="wrap"><div class="cols"><a class="tile s" href="#saunas"><h2>Saunas</h2><span>Barrel, cabin and infrared, indoor and outdoor</span></a><a class="tile c" href="#cold-plunges"><h2>Cold plunges</h2><span>Chilled tubs that hold 37 to 60 °F year-round</span></a></div></section><section class="wrap" style="padding-top:0"><h2>Popular right now</h2>'+sample+'<div class="grid">'+[P[0],P[4],P[2],P[5]].map(card).join("")+'</div></section><section class="wrap" style="padding-top:0"><h2>Buying guides</h2><div class="grid">'+G.map(gcard).join("")+'</div></section><section class="wrap" style="padding-top:0"><h2>Featured picks</h2><p class="muted">Makers we rate and link to directly.</p><div class="grid">'+PICKS.map(k=>'<a class="card" href="'+k.url+'" rel="sponsored noopener">'+art(k.kind)+'<div><h3>'+k.name+'</h3><p class="small" style="margin:0 0 6px">'+k.what+'</p><span class="small" style="color:var(--accent);font-weight:600">Shop at '+k.name+'</span></div></a>').join("")+'</div><p class="muted small" style="margin-top:10px">We may earn a commission when you buy through these links, at no extra cost to you.</p></section><section class="band"><div class="wrap"><h2>How buying from us works</h2><ol class="steps"><li><b>Pick a model</b>Tell us your space and power supply and we narrow it down.</li><li><b>Confirm the details</b>We check the specs and lead time with the maker before you pay.</li><li><b>Freight delivery</b>The carrier calls to book a window and delivers to your curb.</li><li><b>Setup help</b>Assembly guides, electrician checklists and warranty claims handled for you.</li></ol></div></section><section class="wrap"><h2>Talk to us before you buy</h2><p>Not sure whether you need 120 V or 240 V, or what fits a Florida backyard? Send a question and we answer within one business day.</p><a class="btn" href="#contact">Ask a question</a></section>',
  saunas:()=>list("saunas","Saunas","Barrel, cabin and infrared saunas for indoors and out."),
  "cold-plunges":()=>list("cold-plunges","Cold plunges","Chilled plunge tubs that keep the water cold and clean between uses."),
  about:()=>'<section class="wrap doc"><h1>About Iron Home Wellness</h1><p>Iron Home Wellness is an owner-run online store for home saunas and cold plunges, based in Florida. We carry a short list of models from established makers, so we can know every one well.</p><p>Before you order, we help you work out size, power and placement, and we confirm lead times with the maker. After delivery, we handle warranty questions for you.</p><a class="btn" href="#contact">Get in touch</a></section>',
+ guides:()=>'<section class="wrap"><h1>Buying guides</h1><p class="muted">Plain answers to the questions people ask before buying a sauna or cold plunge.</p><div class="grid">'+G.map(gcard).join("")+'</div></section>',
  contact:()=>'<section class="wrap"><h1>Contact us</h1><p>Questions about a model, delivery or setup. We reply within one business day.</p><div class="note small">Mock-up: this form does not send yet. The business email and phone go here once they are set up.</div><form id="cf"><label>Name<input id="cf-name" name="name" autocomplete="name" required></label><label>Email<input id="cf-email" name="email" type="email" autocomplete="email" required></label><label>Message<textarea id="cf-msg" name="message" required></textarea></label><button class="btn" type="submit">Send</button><p id="cf-out" class="muted" aria-live="polite"></p></form></section>'
 };
+function gcard(g){return '<a class="card" href="#guide-'+g.id+'"><div><h3>'+g.title+'</h3><p class="small muted" style="margin:0">'+g.sum+'</p></div></a>';}
+function guide(g){return '<div class="wrap crumb"><a href="#">Home</a> / <a href="#guides">Guides</a></div><section class="wrap doc" style="padding-top:16px"><h1>'+g.title+'</h1><p class="muted">'+g.sum+'</p>'+g.parts.map(x=>'<h3>'+x[0]+'</h3><p>'+x[1]+'</p>').join("")+'<a class="btn" href="#contact">Ask us about your space</a></section>';}
 function list(cat,title,sub){return '<div class="wrap crumb"><a href="#">Home</a> / '+title+'</div><section class="wrap" style="padding-top:16px"><h1>'+title+'</h1><p class="muted">'+sub+'</p>'+sample+'<div class="grid">'+P.filter(p=>p.cat===cat).map(card).join("")+'</div></section>';}
 function product(p){const c=p.cat==="saunas"?"Saunas":"Cold plunges";return '<div class="wrap crumb"><a href="#">Home</a> / <a href="#'+p.cat+'">'+c+'</a></div><section class="wrap pd" style="padding-top:16px">'+art(p.kind)+'<div><h1 style="font-size:clamp(30px,4.5vw,44px)">'+p.name+'</h1><div class="price" style="font-size:26px">'+fmt(p.price)+'</div><p style="margin-top:12px">'+p.text+'</p><dl>'+p.specs.map(s=>'<dt>'+s[0]+'</dt><dd>'+s[1]+'</dd>').join("")+'</dl><div class="row"><button class="btn" id="add">Add to cart</button><a class="btn alt" href="#contact">Ask about this model</a></div><p id="addout" class="muted small" aria-live="polite" style="margin-top:10px"></p>'+sample+'</div></section>';}
 function policy(k){const [t,parts]=POL[k];return '<section class="wrap doc"><h1>'+t+'</h1><div class="note small">Draft policy for the mock-up. Review it against each brand\'s terms before launch.</div>'+parts.map(x=>'<h3>'+x[0]+'</h3><p>'+x[1]+'</p>').join("")+'</section>';}
 function route(){
- const h=location.hash.slice(1),p=h.startsWith("product-")&&P.find(x=>"product-"+x.id===h);
+ const h=location.hash.slice(1),p=h.startsWith("product-")&&P.find(x=>"product-"+x.id===h),g=h.startsWith("guide-")&&G.find(x=>"guide-"+x.id===h);
  $("#hero").hidden=!!h&&h!=="home";
- $("#app").innerHTML=p?product(p):POL[h]?policy(h):(V[h]||V.home)();
- document.querySelectorAll("#nav a").forEach(a=>a.toggleAttribute("aria-current",a.hash==="#"+h||(p&&a.hash==="#"+p.cat)));
+ $("#app").innerHTML=g?guide(g):p?product(p):POL[h]?policy(h):(V[h]||V.home)();
+ document.querySelectorAll("#nav a").forEach(a=>a.toggleAttribute("aria-current",a.hash==="#"+h||(p&&a.hash==="#"+p.cat)||(g&&a.hash==="#guides")));
  if(h)scrollTo(0,0);
 }
 document.addEventListener("click",e=>{if(e.target.id==="add")$("#addout").textContent="Checkout opens when the store launches. Ask us about this model in the meantime.";});

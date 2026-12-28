@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Iron Home Wellness</title>
-<meta name="claude:search" content="A mock-up online store for home saunas and cold plunges. Visitors browse sauna and cold plunge collections, read buying guides, open product pages, read shipping and returns policies and send a question. Warm cedar and ice-blue bands with an illustrated barrel sauna and plunge tub in the snow; a storefront like a premium Shopify shop.">
+<meta name="claude:search" content="A mock-up online store for home saunas and cold plunges. Visitors browse sauna and cold plunge collections, read buying guides, open product pages, read shipping and returns policies and send a question. Warm cedar and ice-blue bands with photos of saunas and plunge tubs in a Florida backyard; a storefront like a premium Shopify shop.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -30,12 +30,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 .hero{background:var(--cedar);color:var(--on)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:32px;align-items:center;padding-block:40px}
 .hero p{font-size:18px;color:#f6dcc6}.hero .btn{background:#fff;color:var(--cedar2)}.hero .btn.alt{background:transparent;color:var(--on)}
-.hero svg{width:100%;height:auto;border-radius:14px;display:block}
+.heroimg{width:100%;height:auto;border-radius:14px;display:block;aspect-ratio:16/9;object-fit:cover}
+.ph{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:var(--ice)}
 .row{display:flex;gap:12px;flex-wrap:wrap}
 section{padding-block:48px}
 .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.tile{display:block;border-radius:14px;padding:28px;text-decoration:none;min-height:180px}
-.tile.s{background:var(--cedar);color:var(--on)}.tile.c{background:#0c5f88;color:#eaf7fd}
+.tile{display:flex;flex-direction:column;justify-content:flex-end;border-radius:14px;padding:28px;text-decoration:none;min-height:260px;background-size:cover;background-position:center}
+.tile.s{background-color:var(--cedar);background-image:linear-gradient(to top,#5e2f15f2 15%,#5e2f1500 75%),url(img/tile-saunas.jpg);color:var(--on)}.tile.c{background-color:#0c5f88;background-image:linear-gradient(to top,#08405ef2 15%,#08405e00 75%),url(img/tile-plunges.jpg);color:#eaf7fd}
 .tile span{opacity:.85}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column}
@@ -76,34 +77,7 @@ footer a{display:block;padding:6px 0;color:#f6dcc6}
 <p>Barrel, cabin and infrared saunas and chilled plunge tubs from established makers. We help you pick the right size, power and spot for it, then schedule the freight delivery.</p>
 <div class="row"><a class="btn" href="#saunas">Shop saunas</a><a class="btn alt" href="#cold-plunges">Shop cold plunges</a></div>
 </div>
-<svg viewBox="0 0 600 420" role="img" aria-label="A cedar barrel sauna with a smoking chimney beside a steaming cold plunge tub in a snowy yard at dusk">
-<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#28435e"/><stop offset=".65" stop-color="#d98a56"/><stop offset="1" stop-color="#f1c08f"/></linearGradient>
-<linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9803f"/><stop offset="1" stop-color="#8a4a20"/></linearGradient>
-<linearGradient id="water" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7fd0ef"/><stop offset="1" stop-color="#2f8fc2"/></linearGradient></defs>
-<rect width="600" height="420" fill="url(#sky)"/>
-<circle cx="470" cy="90" r="26" fill="#fde7c4" opacity=".9"/>
-<g fill="#1d3a33"><path d="M20 300 60 170 100 300z"/><path d="M80 300 115 200 150 300z"/><path d="M500 300 540 160 580 300z"/><path d="M455 300 485 215 515 300z"/></g>
-<g fill="#eef4f7"><path d="M48 210 60 170 72 210 64 205 56 212z"/><path d="M528 200 540 160 552 200 544 195 536 202z"/></g>
-<path d="M0 300c120-22 260-26 600-6v126H0z" fill="#eef4f7"/>
-<path d="M0 330c160-14 330-12 600 4" stroke="#d3e2ea" stroke-width="3" fill="none"/>
-<ellipse cx="200" cy="338" rx="150" ry="14" fill="#c9d9e2"/>
-<rect x="70" y="190" width="270" height="140" rx="70" fill="url(#wood)"/>
-<g stroke="#6e3815" stroke-width="2" opacity=".55"><path d="M90 220h230M76 250h258M72 280h266M76 310h258"/></g>
-<rect x="118" y="186" width="12" height="148" rx="3" fill="#3b3b3b"/><rect x="282" y="186" width="12" height="148" rx="3" fill="#3b3b3b"/>
-<ellipse cx="340" cy="260" rx="30" ry="70" fill="#b26d33"/><ellipse cx="340" cy="260" rx="22" ry="58" fill="#9a5a28"/>
-<rect x="332" y="222" width="16" height="70" rx="6" fill="#ffd9a0" opacity=".85"/>
-<rect x="190" y="214" width="46" height="30" rx="6" fill="#ffcf8a"/><path d="M213 214v30" stroke="#8a4a20" stroke-width="3"/>
-<rect x="250" y="140" width="14" height="56" fill="#2f2f2f"/><rect x="246" y="136" width="22" height="8" fill="#3c3c3c"/>
-<g fill="none" stroke="#f4efe9" stroke-width="7" stroke-linecap="round" opacity=".75"><path d="M257 128c-14-14 14-22 0-38s14-24 2-40"/></g>
-<ellipse cx="470" cy="350" rx="95" ry="12" fill="#c9d9e2"/>
-<rect x="385" y="276" width="170" height="74" rx="12" fill="#2b3a44"/>
-<g stroke="#3d505c" stroke-width="2"><path d="M415 280v66M445 280v66M475 280v66M505 280v66M535 280v66"/></g>
-<ellipse cx="470" cy="278" rx="85" ry="13" fill="#1f2b33"/><ellipse cx="470" cy="279" rx="76" ry="9" fill="url(#water)"/>
-<g fill="#fff" opacity=".9"><rect x="432" y="273" width="18" height="10" rx="2" transform="rotate(-12 441 278)"/><rect x="488" y="274" width="14" height="9" rx="2" transform="rotate(10 495 278)"/></g>
-<g fill="none" stroke="#f4f8fb" stroke-width="5" stroke-linecap="round" opacity=".6"><path d="M440 262c-10-10 10-16 0-28"/><path d="M500 262c-10-10 10-16 0-28"/></g>
-<rect x="560" y="304" width="34" height="44" rx="5" fill="#cfd8dd"/><circle cx="577" cy="318" r="8" fill="#9fb0b9"/><path d="M560 330h-8v-30h-12" stroke="#6f7f88" stroke-width="4" fill="none"/>
-<g font-family="Barlow,sans-serif" font-size="15" font-weight="600" fill="#1d1a17"><text x="150" y="374">Barrel sauna</text><text x="420" y="384">Cold plunge</text></g>
-</svg>
+<img class="heroimg" src="img/hero.jpg" width="1200" height="675" alt="A cedar barrel sauna and a round cold plunge tub on a stone patio in a Florida backyard with palm trees at golden hour">
 </div></div>
 
 <main id="app"></main>
@@ -171,20 +145,21 @@ function art(k){
  };
  return '<svg viewBox="0 0 320 220" aria-hidden="true">'+wood+'<rect width="320" height="220" fill="'+BG[k]+'"/>'+g[k]+'</svg>';
 }
-const card=p=>'<a class="card" href="#product-'+p.id+'">'+art(p.kind)+'<div><h3>'+p.name+'</h3><span class="price">'+fmt(p.price)+'</span> <span class="muted small">· ships in '+p.specs[p.specs.length-1][1]+'</span></div></a>';
-const sample='<p class="muted small">Sample listings for layout. Real models and prices go in once brand price lists arrive.</p>';
+const pic=(f,alt)=>'<img class="ph" src="img/'+f+'.jpg" alt="'+alt+'" loading="lazy" width="1024" height="768">';
+const card=p=>'<a class="card" href="#product-'+p.id+'">'+pic(p.id,"")+'<div><h3>'+p.name+'</h3><span class="price">'+fmt(p.price)+'</span> <span class="muted small">· ships in '+p.specs[p.specs.length-1][1]+'</span></div></a>';
+const sample='<p class="muted small">Sample listings with AI-made pictures, for layout. Real models, photos and prices go in once brand price lists arrive.</p>';
 const V={
  home:()=>'<section class="wrap"><div class="cols"><a class="tile s" href="#saunas"><h2>Saunas</h2><span>Barrel, cabin and infrared, indoor and outdoor</span></a><a class="tile c" href="#cold-plunges"><h2>Cold plunges</h2><span>Chilled tubs that hold 37 to 60 °F year-round</span></a></div></section><section class="wrap" style="padding-top:0"><h2>Popular right now</h2>'+sample+'<div class="grid">'+[P[0],P[4],P[2],P[5]].map(card).join("")+'</div></section><section class="wrap" style="padding-top:0"><h2>Buying guides</h2><div class="grid">'+G.map(gcard).join("")+'</div></section><section class="wrap" style="padding-top:0"><h2>Featured picks</h2><p class="muted">Makers we rate and link to directly.</p><div class="grid">'+PICKS.map(k=>'<a class="card" href="'+k.url+'" rel="sponsored noopener">'+art(k.kind)+'<div><h3>'+k.name+'</h3><p class="small" style="margin:0 0 6px">'+k.what+'</p><span class="small" style="color:var(--accent);font-weight:600">Shop at '+k.name+'</span></div></a>').join("")+'</div><p class="muted small" style="margin-top:10px">We may earn a commission when you buy through these links, at no extra cost to you.</p></section><section class="band"><div class="wrap"><h2>How buying from us works</h2><ol class="steps"><li><b>Pick a model</b>Tell us your space and power supply and we narrow it down.</li><li><b>Confirm the details</b>We check the specs and lead time with the maker before you pay.</li><li><b>Freight delivery</b>The carrier calls to book a window and delivers to your curb.</li><li><b>Setup help</b>Assembly guides, electrician checklists and warranty claims handled for you.</li></ol></div></section><section class="wrap"><h2>Talk to us before you buy</h2><p>Not sure whether you need 120 V or 240 V, or what fits a Florida backyard? Send a question and we answer within one business day.</p><a class="btn" href="#contact">Ask a question</a></section>',
  saunas:()=>list("saunas","Saunas","Barrel, cabin and infrared saunas for indoors and out."),
  "cold-plunges":()=>list("cold-plunges","Cold plunges","Chilled plunge tubs that keep the water cold and clean between uses."),
- about:()=>'<section class="wrap doc"><h1>About Iron Home Wellness</h1><p>Iron Home Wellness is an owner-run online store for home saunas and cold plunges, based in Florida. We carry a short list of models from established makers, so we can know every one well.</p><p>Before you order, we help you work out size, power and placement, and we confirm lead times with the maker. After delivery, we handle warranty questions for you.</p><a class="btn" href="#contact">Get in touch</a></section>',
+ about:()=>'<section class="wrap doc"><h1>About Iron Home Wellness</h1>'+pic("hero","A cedar barrel sauna and a cold plunge tub on a backyard patio").replace('class="ph"','class="ph" style="border-radius:14px;margin:8px 0 16px"')+'<p>Iron Home Wellness is an owner-run online store for home saunas and cold plunges, based in Florida. We carry a short list of models from established makers, so we can know every one well.</p><p>Before you order, we help you work out size, power and placement, and we confirm lead times with the maker. After delivery, we handle warranty questions for you.</p><a class="btn" href="#contact">Get in touch</a></section>',
  guides:()=>'<section class="wrap"><h1>Buying guides</h1><p class="muted">Plain answers to the questions people ask before buying a sauna or cold plunge.</p><div class="grid">'+G.map(gcard).join("")+'</div></section>',
  contact:()=>'<section class="wrap"><h1>Contact us</h1><p>Questions about a model, delivery or setup. We reply within one business day.</p><div class="note small">Mock-up: this form does not send yet. The business email and phone go here once they are set up.</div><form id="cf"><label>Name<input id="cf-name" name="name" autocomplete="name" required></label><label>Email<input id="cf-email" name="email" type="email" autocomplete="email" required></label><label>Message<textarea id="cf-msg" name="message" required></textarea></label><button class="btn" type="submit">Send</button><p id="cf-out" class="muted" aria-live="polite"></p></form></section>'
 };
-function gcard(g){return '<a class="card" href="#guide-'+g.id+'"><div><h3>'+g.title+'</h3><p class="small muted" style="margin:0">'+g.sum+'</p></div></a>';}
-function guide(g){return '<div class="wrap crumb"><a href="#">Home</a> / <a href="#guides">Guides</a></div><section class="wrap doc" style="padding-top:16px"><h1>'+g.title+'</h1><p class="muted">'+g.sum+'</p>'+g.parts.map(x=>'<h3>'+x[0]+'</h3><p>'+x[1]+'</p>').join("")+'<a class="btn" href="#contact">Ask us about your space</a></section>';}
+function gcard(g){return '<a class="card" href="#guide-'+g.id+'">'+pic("guide-"+g.id.split("-")[0],"")+'<div><h3>'+g.title+'</h3><p class="small muted" style="margin:0">'+g.sum+'</p></div></a>';}
+function guide(g){return '<div class="wrap crumb"><a href="#">Home</a> / <a href="#guides">Guides</a></div><section class="wrap doc" style="padding-top:16px"><h1>'+g.title+'</h1><p class="muted">'+g.sum+'</p>'+pic("guide-"+g.id.split("-")[0],"").replace('class="ph"','class="ph" style="border-radius:14px;margin:8px 0 12px"')+g.parts.map(x=>'<h3>'+x[0]+'</h3><p>'+x[1]+'</p>').join("")+'<a class="btn" href="#contact">Ask us about your space</a></section>';}
 function list(cat,title,sub){return '<div class="wrap crumb"><a href="#">Home</a> / '+title+'</div><section class="wrap" style="padding-top:16px"><h1>'+title+'</h1><p class="muted">'+sub+'</p>'+sample+'<div class="grid">'+P.filter(p=>p.cat===cat).map(card).join("")+'</div></section>';}
-function product(p){const c=p.cat==="saunas"?"Saunas":"Cold plunges";return '<div class="wrap crumb"><a href="#">Home</a> / <a href="#'+p.cat+'">'+c+'</a></div><section class="wrap pd" style="padding-top:16px">'+art(p.kind)+'<div><h1 style="font-size:clamp(30px,4.5vw,44px)">'+p.name+'</h1><div class="price" style="font-size:26px">'+fmt(p.price)+'</div><p style="margin-top:12px">'+p.text+'</p><dl>'+p.specs.map(s=>'<dt>'+s[0]+'</dt><dd>'+s[1]+'</dd>').join("")+'</dl><div class="row"><button class="btn" id="add">Add to cart</button><a class="btn alt" href="#contact">Ask about this model</a></div><p id="addout" class="muted small" aria-live="polite" style="margin-top:10px"></p>'+sample+'</div></section>';}
+function product(p){const c=p.cat==="saunas"?"Saunas":"Cold plunges";return '<div class="wrap crumb"><a href="#">Home</a> / <a href="#'+p.cat+'">'+c+'</a></div><section class="wrap pd" style="padding-top:16px">'+pic(p.id,p.name).replace('class="ph"','class="ph" style="border-radius:14px"')+'<div><h1 style="font-size:clamp(30px,4.5vw,44px)">'+p.name+'</h1><div class="price" style="font-size:26px">'+fmt(p.price)+'</div><p style="margin-top:12px">'+p.text+'</p><dl>'+p.specs.map(s=>'<dt>'+s[0]+'</dt><dd>'+s[1]+'</dd>').join("")+'</dl><div class="row"><button class="btn" id="add">Add to cart</button><a class="btn alt" href="#contact">Ask about this model</a></div><p id="addout" class="muted small" aria-live="polite" style="margin-top:10px"></p>'+sample+'</div></section>';}
 function policy(k){const [t,parts]=POL[k];return '<section class="wrap doc"><h1>'+t+'</h1><div class="note small">Draft policy for the mock-up. Review it against each brand\'s terms before launch.</div>'+parts.map(x=>'<h3>'+x[0]+'</h3><p>'+x[1]+'</p>').join("")+'</section>';}
 function route(){
  const h=location.hash.slice(1),p=h.startsWith("product-")&&P.find(x=>"product-"+x.id===h),g=h.startsWith("guide-")&&G.find(x=>"guide-"+x.id===h);

@@ -115,6 +115,19 @@ def resolve_country(text) -> str | None:
         return None
 
 
+def country_from_region(region) -> str | None:
+    """'TN', 'Tennessee', 'ON', 'Ontario' -> 'US' / 'CA'. For when the country field
+    came back as a ZIP code or a state name instead of a country."""
+    key = " ".join((region or "").split()).casefold()
+    if not key:
+        return None
+    for code in ("US", "CA"):
+        for sub in pycountry.subdivisions.get(country_code=code):
+            if key in (sub.code.split("-")[1].casefold(), sub.name.casefold()):
+                return code
+    return None
+
+
 def to_row(record: dict) -> dict:
     """The flat suppliers-table row for one merged record."""
     f = {name: (fact["value"] if fact else None) for name, fact in record["fields"].items()}
@@ -131,5 +144,5 @@ def to_row(record: dict) -> dict:
         "city": f["city"],
         "region": f["region"],
         "country_text": f["country"],
-        "country_code": resolve_country(f["country"]),
+        "country_code": resolve_country(f["country"]) or country_from_region(f["region"]),
     }

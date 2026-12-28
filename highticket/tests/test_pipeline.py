@@ -13,7 +13,7 @@ from supplier_intel import store
 from supplier_intel.config import Query, QuerySet, load_settings
 from supplier_intel.discover import collect, flags_for, registrable_domain, search_credits
 from supplier_intel.ground import check_value, ground_record
-from supplier_intel.merge import merge_supplier, resolve_country
+from supplier_intel.merge import country_from_region, merge_supplier, resolve_country
 from supplier_intel.pages import drop_translations, pick_pages
 from supplier_intel.pipeline import estimate, run_query_set
 from supplier_intel.select_suppliers import propose_selection
@@ -121,6 +121,13 @@ def test_merge_keeps_sources_and_records_conflicts():
 ])
 def test_resolve_country(text, code):
     assert resolve_country(text) == code
+
+
+@pytest.mark.parametrize("region,code", [("Tennessee", "US"), ("TN", "US"), ("idaho", "US"),
+                                         ("Ontario", "CA"), ("Guangdong", None), ("", None), (None, None)])
+def test_country_from_region(region, code):
+    # the scrape once put a ZIP (37167) or a state (Idaho) in the country field
+    assert resolve_country("37167") is None and country_from_region(region) == code
 
 
 def test_check_value():
